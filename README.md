@@ -6,14 +6,36 @@ Os dados de cada pessoa (cargas, histórico, nome, cor) ficam só no aparelho de
 
 ## 1. Ter a sua própria cópia
 
-1. Crie uma conta grátis em [github.com](https://github.com) (se ainda não tiver).
-2. Nesta página, toque em **Fork** (no alto, à direita) e depois em **Create fork**. Agora existe uma cópia do app na sua conta.
-3. Na sua cópia, abra **Settings** > **Pages**.
-4. Em **Branch**, escolha **main**, deixe a pasta como **/ (root)** e toque em **Save**.
-5. Espere uns 2 minutos e recarregue a página. Vai aparecer o link do seu app, no formato `https://SEU-USUARIO.github.io/Treino/`.
-6. No iPhone, abra esse link no **Safari**, toque em **Compartilhar** > **Adicionar à Tela de Início**.
+Dá para fazer tudo no iPhone, pelo Safari. Use o site do GitHub no modo computador: os menus ficam iguais aos deste passo a passo.
+
+1. Crie uma conta grátis em [github.com](https://github.com) (se ainda não tiver) e **confirme o e-mail**: abra o e-mail que o GitHub mandou e toque no link de confirmação. Sem isso o GitHub não deixa fazer o Fork.
+2. No Safari, faça login no GitHub e abra [github.com/JOAOHENRIV1/Treino](https://github.com/JOAOHENRIV1/Treino).
+3. Toque em **aA** (na barra de endereço) > **Solicitar Site para Computador**.
+4. Toque em **Fork** (no alto, à direita). Na tela seguinte, deixe tudo como está e toque em **Create fork**. Se aparecer que o nome **Treino** já existe na sua conta, troque o nome (ex.: `Treino-app`) e toque em **Create fork** de novo.
+5. Na sua cópia, toque em **Settings** (no alto) e, no menu da esquerda, em **Pages**.
+6. Em **Build and deployment**: em **Source**, deixe **Deploy from a branch**. Em **Branch**, troque **None** por **main**, deixe a pasta como **/ (root)** e toque em **Save**.
+7. Para o GitHub publicar a cópia, faça uma mudança pequena: volte para a página inicial da sua cópia (aba **Code**), toque no arquivo `README.md`, no lápis (**Edit**), apague um espaço qualquer ou adicione uma letra no fim e toque em **Commit changes...** > **Commit changes**.
+8. Espere uns 2 minutos e abra de novo **Settings** > **Pages**. Quando aparecer **Your site is live at**, toque em **Visit site**: esse é o link do seu app. Não digite endereço de exemplo: o link só existe depois do passo 6 e é formado pelo seu nome de usuário do GitHub (o fim dele é o nome da cópia, **Treino** ou o nome que você escolheu no passo 4).
+9. Com o seu app aberto no **Safari** (pode voltar para o site para celular: **aA** > **Solicitar Site para Celular**), toque em **Compartilhar** > **Adicionar à Tela de Início**.
 
 O que você mudar na sua cópia não mexe no app original, e o contrário também.
+
+### Se você já usa o app por outro link
+
+Cada link guarda os dados separados. Para levar suas cargas e seu histórico para a sua cópia:
+
+1. No app antigo, aba **Progresso** > **Baixar backup** e salve o arquivo no **Arquivos**.
+2. No app novo (o seu link), aba **Progresso** > **Restaurar backup** e escolha esse arquivo.
+
+Só depois disso remova o app antigo da Tela de Início.
+
+### Se der erro
+
+- **Pede para confirmar o e-mail** ou **não deixa fazer o Fork**: confirme o e-mail da conta (passo 1) e tente de novo.
+- **O nome já existe**: troque o nome no passo 4.
+- **Não aparece o botão Fork ou Settings**: confira se está logado e se pediu o site para computador (passo 3).
+- **Página 404 "There isn't a GitHub Pages site here"**: o link aberto não é o do seu app (por exemplo, um endereço de exemplo) ou o Pages ainda não terminou. Faça os passos 6 e 7, espere 2 minutos e abra o link pelo botão **Visit site** em **Settings** > **Pages**.
+- **O link não aparece em Pages**: confira o passo 6 e faça o passo 7, depois espere mais 2 minutos.
 
 ## 2. Como editar
 
