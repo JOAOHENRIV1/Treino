@@ -279,6 +279,9 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
 .sumg div{padding:12px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--gline)}
 .sumg span{display:block;font-size:12px;color:var(--mute)}.sumg b{font:700 22px/1.2 var(--hf);font-variant-numeric:tabular-nums}.sumg small{font:500 13px Inter,system-ui,sans-serif;color:var(--mute)}
 .suml{text-align:left;margin:0 0 14px;padding:0;list-style:none;font-size:15px}.suml li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--gline)}.suml li:first-child{border-top:0}.suml i{font-style:normal;font-weight:700;color:var(--acc);flex:none}
+.leadx{margin:0 0 6px}.leadx summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0;list-style:none}.leadx summary::-webkit-details-marker{display:none}.leadx summary::after{content:' ▾'}.leadx[open] summary::after{content:' ▴'}.leadx .lead{margin-top:4px}
+.cd[data-d]{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:transform .15s}.cd[data-d].hold{transform:scale(.9)}.calhint{margin:10px 0 0;font-size:13px}
+.dxBox{text-align:left}.dxBox .rkick,.dxBox h3{text-align:center}.dxw{margin-top:16px}.dxw+.dxw{border-top:1px solid var(--gline);padding-top:14px}.dxw h4{margin:0 0 2px;font-size:17px}.dxw .sumg{margin:10px 0}.dxe{list-style:none;margin:0 0 6px;padding:0;font-size:14px}.dxe li{padding:7px 0;border-top:1px solid var(--gline)}.dxe li:first-child{border-top:0}.dxe b{display:block;font-weight:600}.dxe span{color:var(--mute);font-variant-numeric:tabular-nums}
 .sumBox .sumn{margin:0 0 18px;font-size:14px}
 #sumOk{border:0}
 .rep{margin-top:12px}.repsel{margin:0 0 14px}.repl{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mute)}.repl li{padding:4px 0}.repl b{color:var(--ink);font-weight:600}
@@ -325,7 +328,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <h2>Este mês</h2>
     <div class="pcard cal" id="cal"></div>
     <h2>Dias e horários</h2>
-    <p class="lead">Escolha o treino e o horário de cada dia. A ponta vermelha nos botões A a E marca o treino previsto para hoje. O app segue a ordem A, B, C, D e volta ao A. O E é opcional: quando você volta depois de 2 dias úteis sem treinar, ou na sexta se faltarem 2 treinos na semana, ele sugere o E para trabalhar o corpo todo.</p>
+    <details class="leadx"><summary>Como funciona</summary><p class="lead">Escolha o treino e o horário de cada dia. A ponta vermelha nos botões A a E marca o treino previsto para hoje. O app segue a ordem A, B, C, D e volta ao A. O E é opcional: quando você volta depois de 2 dias úteis sem treinar, ou na sexta se faltarem 2 treinos na semana, ele sugere o E para trabalhar o corpo todo.</p></details>
     <div id="days"></div>
     <div class="field"><span>Tempo máximo na academia (cardio incluído)</span>
       <select id="capSel"><option value="45">45 min</option><option value="50">50 min</option><option value="60">60 min</option><option value="75">75 min</option></select></div>
@@ -374,7 +377,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
-    <p class="note">Versão do app: 16/12, 15h30.</p>
+    <p class="note">Versão do app: 16/12, 15h40.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -418,6 +421,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="toastU" type="button">Desfazer</button></div>
 <video class="awk" id="awk" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div id="ed" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="edT"><div class="askBox"><h3 id="edT"></h3><p id="edP"></p><div class="edf"><label class="field"><span>Carga (kg)</span><input id="edKg" type="text" inputmode="decimal" autocomplete="off"></label><label class="field"><span>Repetições</span><input id="edR" type="text" inputmode="numeric" autocomplete="off"></label></div><div class="askBtns"><button id="edNo" type="button">Cancelar</button><button id="edOk" type="button">Salvar</button></div></div></div>
+<div id="dayx" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="dxT"><div class="askBox sumBox dxBox"><p class="rkick" id="dxK"></p><h3 id="dxT"></h3><div id="dxB"></div><div class="askBtns"><button id="dxOk" type="button" class="primary">Fechar</button></div></div></div>
 <div id="sum" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="sumT"><div class="askBox sumBox"><div class="sumic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="rkick" id="sumK">Treino concluído</p><h3 id="sumT"></h3><div class="sumg" id="sumG"></div><ul class="suml" id="sumL"></ul><p class="note sumn" id="sumN"></p><div class="askBtns"><button id="sumImg" type="button">Imagem do treino</button><button id="sumOk" type="button" class="primary">Fechar</button></div></div></div>
 <div id="shot" class="ask" hidden role="dialog" aria-modal="true" aria-label="Imagem do treino"><div class="askBox shotBox"><img id="shotI" alt="Resumo do treino em imagem"><p class="note" id="shotN">Toque e segure a imagem para salvar nas Fotos ou compartilhar.</p><div class="askBtns" id="shotB"><button id="shotSh" type="button">Compartilhar</button><button id="shotX" type="button" class="primary">Fechar</button></div></div></div>
 <div id="gl" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="glT"><div class="askBox"><h3 id="glT">Meta</h3><p id="glP"></p><label class="field"><span>Meta de carga (kg)</span><input id="glKg" type="text" inputmode="decimal" autocomplete="off"></label><div class="askBtns"><button id="glNo" type="button">Cancelar</button><button id="glOk" type="button">Salvar</button></div><button id="glDel" type="button" class="link gldel" hidden>Remover meta</button></div></div>
@@ -714,6 +718,24 @@ function showSum(h,tot,prs,hits){let vol=0;for(const n in h.ex||{})for(const [kg
  $('sumN').textContent='Próximo: treino '+nw+(day?' · '+day:'')+'. O treino ficou salvo no histórico.';
  sumData={h,tot,prs,hits,vol};sumBack=document.activeElement;$('sum').hidden=false;$('sumOk').focus()}
 let sumData=null,shotBlob=null;
+const DNL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+function openDay(k){const H=S.hist.filter(h=>h.date===k);if(!H.length)return;const dt=parse(k);
+ $('dxK').textContent=DNL[dt.getDay()];$('dxT').textContent=br(k);
+ $('dxB').innerHTML=H.map(h=>{const nm=T[h.w]?T[h.w].n.split(' (')[0]:'';let vol=0;for(const n in h.ex||{})for(const [kg,r] of h.ex[n][3]||[])if(kg!=null&&r)vol+=kg*r;
+  const hr=h.st?hm(h.st)+' às '+hm(h.st+(h.min||0)*6e4):'–',du=h.pre?'–':dur((h.min||0)*6e4);
+  const ex=Object.keys(h.ex||{}).map(n=>{const x=h.ex[n],ss=(x[3]||[]).map(t=>(t[0]==null?'–':kgT(t[0])+' kg')+' × '+(t[1]??'–')).join(', ');return`<li><b>${esc(n)}</b><span>${x[1]} de ${x[2]} série${x[2]===1?'':'s'}${ss?' · '+esc(ss):x[0]!=null?' · '+kgT(x[0])+' kg':''}</span></li>`}).join('');
+  return`<div class="dxw"><h4>Treino ${esc(h.w)}${nm?' · '+esc(nm):''}${h.short?' (curto)':''}${h.del?' · descarga':''}</h4>${h.pre?'<p class="note">Registrado sem cronômetro, sem detalhes.</p>':`<div class="sumg"><div><span>Horário</span><b style="font-size:18px">${hr}</b></div><div><span>Duração</span><b>${du}</b></div><div><span>Séries</span><b>${h.sets??'–'}</b></div><div><span>Volume</span><b>${vol?Math.round(vol).toLocaleString('pt-BR'):'–'} <small>${vol?'kg':''}</small></b></div><div><span>Cardio</span><b>${h.cardio?(h.cmin||0)+' <small>min · '+(h.cardio==='escada'?'escada':'esteira')+(h.cDone?'':', incompleto')+'</small>':'– <small>sem cardio</small>'}</b></div></div>${ex?'<ul class="dxe">'+ex+'</ul>':''}`}</div>`}).join('');
+ dxBack=document.activeElement;$('dayx').hidden=false;$('dxOk').focus()}
+let dxBack=null;function dxClose(){$('dayx').hidden=true;if(dxBack&&dxBack.isConnected&&dxBack.focus)dxBack.focus();dxBack=null}
+$('dxOk').onclick=dxClose;$('dayx').onclick=e=>{if(e.target===$('dayx'))dxClose()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dayx').hidden)dxClose()});
+let calLp=null;
+$('cal').addEventListener('pointerdown',e=>{const c=e.target.closest('[data-d]');if(!c)return;if(calLp)clearTimeout(calLp.t);c.classList.add('hold');calLp={c,x:e.clientX,y:e.clientY,t:setTimeout(()=>{c.classList.remove('hold');calLp=null;try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}openDay(c.dataset.d)},450)}});
+const calEnd=()=>{if(!calLp)return;clearTimeout(calLp.t);calLp.c.classList.remove('hold');calLp=null};
+$('cal').addEventListener('pointermove',e=>{if(calLp&&Math.hypot(e.clientX-calLp.x,e.clientY-calLp.y)>10)calEnd()});
+for(const ev of ['pointerup','pointercancel','pointerleave'])$('cal').addEventListener(ev,calEnd);
+addEventListener('scroll',calEnd,true);
+$('cal').addEventListener('contextmenu',e=>{if(e.target.closest('[data-d]'))e.preventDefault()});
+$('cal').addEventListener('keydown',e=>{const c=e.target.closest('[data-d]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDay(c.dataset.d)}});
 function wrapTx(g,t,maxW){if(g.measureText(t).width<=maxW)return t;while(t.length>1&&g.measureText(t+'…').width>maxW)t=t.slice(0,-1);return t+'…'}
 function drawSum(d){const W=1080,Hh=1350,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const g=cv.getContext('2d');if(!g)return null;const F='Inter,system-ui,-apple-system,sans-serif',h=d.h;
  const bg=g.createLinearGradient(0,0,0,Hh);bg.addColorStop(0,'#2c3a16');bg.addColorStop(1,'#11160a');g.fillStyle=bg;g.fillRect(0,0,W,Hh);
@@ -790,10 +812,10 @@ function renderCal(){const el=$('cal');if(!el)return;const now=new Date();if(!ca
  for(const h of S.hist)if(h.date.startsWith(pre))(byD[h.date]||(byD[h.date]=[])).push(h.w);
  const tdy=ymd(now),n=Object.values(byD).reduce((a,v)=>a+v.length,0),used=new Set([].concat(...Object.values(byD))),old=S.hist.length?S.hist.reduce((a,h)=>h.date<a?h.date:a,S.hist[0].date):tdy,canPrev=pre>old.slice(0,8),canNext=y<now.getFullYear()||(y===now.getFullYear()&&m<now.getMonth());
  let g=['S','T','Q','Q','S','S','D'].map((d,i)=>`<span class="dw" aria-hidden="true">${d}</span>`).join('')+'<span aria-hidden="true"></span>'.repeat(lead);
- for(let d=1;d<=days;d++){const k=pre+pad(d),w=byD[k],ws=w?[...new Set(w)]:null,c=ws?(ws.length===1&&KEYS.includes(ws[0])?'w'+ws[0]:'wX'):'';g+=`<span class="cd${ws?' on '+c:''}${k===tdy?' tdy':''}" aria-label="${d} de ${MES[m]}${ws?', treino '+ws.join(' e '):''}${k===tdy?', hoje':''}">${d}${ws?'<small>'+ws.join('+')+'</small>':''}</span>`}
+ for(let d=1;d<=days;d++){const k=pre+pad(d),w=byD[k],ws=w?[...new Set(w)]:null,c=ws?(ws.length===1&&KEYS.includes(ws[0])?'w'+ws[0]:'wX'):'';g+=`<span class="cd${ws?' on '+c:''}${k===tdy?' tdy':''}"${ws?` data-d="${k}" tabindex="0" role="button"`:''} aria-label="${d} de ${MES[m]}${ws?', treino '+ws.join(' e ')+'. Segure para ver os detalhes':''}${k===tdy?', hoje':''}">${d}${ws?'<small>'+ws.join('+')+'</small>':''}</span>`}
  el.innerHTML=`<div class="calh"><button type="button" data-cal="-1" aria-label="Mês anterior"${canPrev?'':' disabled'}>‹</button><b>${MES[m][0].toUpperCase()+MES[m].slice(1)} ${y}</b><button type="button" data-cal="1" aria-label="Próximo mês"${canNext?'':' disabled'}>›</button></div>
  <p class="pmeta">${n?n+' treino'+(n>1?'s':'')+' em '+Object.keys(byD).length+' dia'+(Object.keys(byD).length>1?'s':''):'Nenhum treino neste mês ainda.'}</p>
- <div class="calg" role="group" aria-label="Dias de ${MES[m]}">${g}</div>${used.size?'<div class="calk">'+KEYS.filter(k=>used.has(k)).map(k=>`<span><i class="cd w${k}" style="display:inline-block"></i>Treino ${k}</span>`).join('')+'</div>':''}`}
+ <div class="calg" role="group" aria-label="Dias de ${MES[m]}">${g}</div>${n?'<p class="note calhint">Segure um dia com treino para ver os detalhes.</p>':''}${used.size?'<div class="calk">'+KEYS.filter(k=>used.has(k)).map(k=>`<span><i class="cd w${k}" style="display:inline-block"></i>Treino ${k}</span>`).join('')+'</div>':''}`}
 function renderWkSum(){const m=monday(),W=S.hist.filter(h=>h.date>=m),done=new Set(W.map(h=>h.w)),real=W.filter(h=>!h.pre),nc=CORE.filter(k=>done.has(k)).length,ex=EX.filter(k=>done.has(k));
  const min=Math.round(real.reduce((a,h)=>a+(h.min||0),0)),sets=real.reduce((a,h)=>a+(h.sets||0),0),cw=KEYS.filter(k=>T[k].c),cd=W.filter(h=>h.cDone).length,st=streak();
  const tm=min>=60?Math.floor(min/60)+'h'+String(min%60).padStart(2,'0'):min+' min';
