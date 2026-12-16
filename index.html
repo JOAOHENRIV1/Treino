@@ -280,6 +280,12 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
 .sumg span{display:block;font-size:12px;color:var(--mute)}.sumg b{font:700 22px/1.2 var(--hf);font-variant-numeric:tabular-nums}.sumg small{font:500 13px Inter,system-ui,sans-serif;color:var(--mute)}
 .suml{text-align:left;margin:0 0 14px;padding:0;list-style:none;font-size:15px}.suml li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--gline)}.suml li:first-child{border-top:0}.suml i{font-style:normal;font-weight:700;color:var(--acc);flex:none}
 .leadx{margin:0 0 6px}.leadx summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0;list-style:none}.leadx summary::-webkit-details-marker{display:none}.leadx summary::after{content:' ▾'}.leadx[open] summary::after{content:' ▴'}.leadx .lead{margin-top:4px}
+.leadx .note{margin:2px 0 6px}
+.upd .leadx,.pcard .leadx{margin:6px 0 0}
+.leadx summary{min-height:32px;box-sizing:border-box}
+.bitx{flex:1;min-width:0}
+.bitx .leadx{margin:0}
+.bitx .leadx summary{padding:2px 0;min-height:28px;font-size:13px}
 .cd[data-d]{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:transform .15s}.cd[data-d].hold{transform:scale(.9)}.calhint{margin:10px 0 0;font-size:13px}
 .dxBox{text-align:left}.dxBox .rkick,.dxBox h3{text-align:center}.dxw{margin-top:16px}.dxw+.dxw{border-top:1px solid var(--gline);padding-top:14px}.dxw h4{margin:0 0 2px;font-size:17px}.dxw .sumg{margin:10px 0}.dxe{list-style:none;margin:0 0 6px;padding:0;font-size:14px}.dxe li{padding:7px 0;border-top:1px solid var(--gline)}.dxe li:first-child{border-top:0}.dxe b{display:block;font-weight:600}.dxe span{color:var(--mute);font-variant-numeric:tabular-nums}
 .sumBox .sumn{margin:0 0 18px;font-size:14px}
@@ -338,19 +344,19 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
 
   <section id="v-prog" hidden>
     <h2>Recordes pessoais</h2>
-    <p class="lead">Sua melhor série em cada exercício, com a carga máxima estimada para 1 repetição.</p>
+    <details class="leadx"><summary>Como funciona</summary><p class="lead">Sua melhor série em cada exercício, com a carga máxima estimada para 1 repetição.</p></details>
     <div class="lst" id="prs"></div>
     <h2>Séries e volume por músculo</h2>
-    <p class="lead" id="volLead">Séries feitas nesta semana em cada músculo. A marca no meio da barra é 10 séries, o mínimo que a maioria dos guias indica para crescer; a barra cheia é 20.</p>
+    <details class="leadx"><summary>Como funciona</summary><p class="lead" id="volLead">Séries feitas nesta semana em cada músculo. A marca no meio da barra é 10 séries, o mínimo que a maioria dos guias indica para crescer; a barra cheia é 20.</p></details>
     <div class="lst" id="vol"></div>
     <h2>Evolução das cargas</h2>
     <div class="lst" id="evo"></div>
     <h2>Exportar dados</h2>
-    <p class="lead">Baixa uma planilha com todos os treinos, séries, pesos e medidas.</p>
+    <details class="leadx"><summary>Como funciona</summary><p class="lead">Baixa uma planilha com todos os treinos, séries, pesos e medidas.</p></details>
     <button class="primary" id="expBtn">Baixar planilha</button>
     <div id="expBox" hidden><p class="note">Se o download não começar, toque no texto abaixo, selecione tudo e copie para uma planilha.</p><textarea id="expTx" readonly rows="8"></textarea></div>
     <h2>Backup</h2>
-    <p class="lead">Aqui seu progresso fica salvo só neste iPhone. Baixe um backup de vez em quando e guarde no Arquivos ou no iCloud Drive, para trazer tudo de volta se precisar.</p>
+    <details class="leadx"><summary>Como funciona</summary><p class="lead">Aqui seu progresso fica salvo só neste iPhone. Baixe um backup de vez em quando e guarde no Arquivos ou no iCloud Drive, para trazer tudo de volta se precisar.</p></details>
     <p class="pmeta" id="bkInfo"></p>
     <div class="btns"><button class="primary" id="bkBtn">Baixar backup</button><button class="ghost" id="rsBtn" aria-expanded="false" aria-controls="rsBox">Restaurar backup</button></div>
     <div id="bkBox" hidden><p class="note">Se o download não começar, copie o texto abaixo e guarde num arquivo ou nas suas notas.</p><textarea id="bkTx" class="tx" readonly rows="5"></textarea></div>
@@ -364,20 +370,20 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <details class="fold" id="repFold"><summary><h2>Relatório do bloco</h2><span class="chev" aria-hidden="true"></span></summary><div id="rep"></div></details>
     <div class="upd" id="upd">
       <h3>Atualizar treino</h3>
-      <p class="note" id="updLead">Pede ao Claude um bloco novo de 8 semanas dentro das suas regras: até 1 hora, peso livre como opção A, opções B e C em máquina ou cabo, mesmos descansos, escada ou esteira e nada de tríceps francês. Você vê o treino antes de trocar.</p>
+      <details class="leadx"><summary>Como funciona</summary><p class="note" id="updLead">Pede ao Claude um bloco novo de 8 semanas dentro das suas regras: até 1 hora, peso livre como opção A, opções B e C em máquina ou cabo, mesmos descansos, escada ou esteira e nada de tríceps francês. Você vê o treino antes de trocar.</p><p class="note">Para um treino novo feito pelo Claude, peça no chat do Claude. Quando ficar pronto, ele aparece aqui sozinho para você aplicar.</p></details>
       <div class="btns"><button class="primary" id="askBtn" hidden>Atualizar treino com o Claude</button><button class="ghost" id="resBtn">Usar bloco reserva</button></div>
       <div class="err" id="updErr" hidden></div>
-      <p class="note">Para um treino novo feito pelo Claude, peça no chat do Claude. Quando ficar pronto, ele aparece aqui sozinho para você aplicar.</p>
+      
       <div class="prev" id="prev" hidden></div>
     </div>
     <details class="fold"><summary><h2>Treino atual</h2><span class="chev" aria-hidden="true"></span></summary>
-    <p class="lead">Opção A é peso livre. B e C são as alternativas para quando o aparelho ou o peso estiver ocupado.</p>
+    <details class="leadx"><summary>Como funciona</summary><p class="lead">Opção A é peso livre. B e C são as alternativas para quando o aparelho ou o peso estiver ocupado.</p></details>
     <table class="stack"><thead><tr><th>Treino</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id="curBody"></tbody></table></details>
     <div class="field"><span>Início do bloco atual</span><input type="date" id="cyStart"></div>
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
-    <p class="note">Versão do app: 16/12, 15h45.</p>
+    <p class="note">Versão do app: 16/12, 16h.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -394,7 +400,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <div class="pchart" id="pChart"></div>
     <table class="stack"><thead><tr><th>Data</th><th>Peso</th><th>Diferença</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="pList"></tbody></table>
     <h2>Medidas</h2>
-    <p class="lead">Meça sempre no mesmo lugar e no mesmo horário, de preferência de manhã.</p>
+    <details class="leadx"><summary>Como funciona</summary><p class="lead">Meça sempre no mesmo lugar e no mesmo horário, de preferência de manhã.</p></details>
     <div class="mform"><label class="field"><span>Medida</span><select id="mSel"></select></label><label class="field"><span>cm</span><input id="mIn" type="text" inputmode="decimal" placeholder="Ex.: 85" autocomplete="off"></label><button class="primary" id="mSave">Salvar</button></div>
     <p class="note" id="mMsg"></p>
     <div class="lst" id="mList"></div>
@@ -626,7 +632,7 @@ function setKg(nm,v){if(v==null)delete S.kg[nm];else S.kg[nm]=v;const c=cur();if
 function spark(nm){const L=exLog(nm).filter(x=>!x.del).slice(-8);if(L.length<2)return'';const v=L.map(x=>x.kg),lo=Math.min(...v),hi=Math.max(...v),W=112,H=30,X=k=>4+k*(W-8)/(v.length-1),Y=y=>hi===lo?H/2:H-4-(y-lo)/(hi-lo)*(H-8);
  const pts=v.map((y,k)=>X(k).toFixed(1)+','+Y(y).toFixed(1)).join(' ');return`<div class="spk"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}"/>${v.map((y,k)=>`<circle cx="${X(k).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${k===v.length-1?3.2:2.2}"${k===v.length-1?'':' class="o"'}/>`).join('')}</svg><span>Últimas ${v.length} vezes: ${kgT(v[0])} → <b>${kgT(v[v.length-1])} kg</b></span></div>`}
 function renderBi(c){const P=pairs(c),x=T[c.w].s,el=$('biNote'),ks=Object.keys(P).map(Number).filter(i=>i<P[i]);if(!ks.length||!nextUp()){el.innerHTML='';return}const on=biOn(c),sv=biSave(c);
- el.innerHTML=`<div class="banner birow"><p>${on?`<b>Bi-set ligado.</b> Pares: ${ks.map(i=>esc(name(i))+' + '+esc(name(P[i]))).join('; ')}. Descanso só depois do par.`:`<b>Bi-set</b><br>Junta ${ks.length} pares de músculos diferentes e descansa só depois do par.${sv?' Economiza cerca de '+sv+' min.':''}`}</p><button type="button" class="bibtn" id="biBtn">${on?'Desligar':'Ligar'}</button></div>`}
+ el.innerHTML=`<div class="banner birow">${on?`<p><b>Bi-set ligado.</b> Pares: ${ks.map(i=>esc(name(i))+' + '+esc(name(P[i]))).join('; ')}. Descanso só depois do par.</p>`:`<div class="bitx"><p><b>Bi-set</b>${sv?' · economiza cerca de '+sv+' min':''}</p><details class="leadx"><summary>Como funciona</summary><p class="note">Junta ${ks.length} pares de músculos diferentes e descansa só depois do par.</p></details></div>`}<button type="button" class="bibtn" id="biBtn">${on?'Desligar':'Ligar'}</button></div>`}
 function renderEx(){const c=cur(),x=T[c.w],out=[];
  if(c.short){const sp=shortPlan(c.w),cut=x.s.map((e,i)=>i).filter(i=>!sw(c,i)).map(i=>name(i));
   $('shortNote').innerHTML=`<div class="banner shortn"><p><b>Treino curto, cerca de ${sp.min} min.</b> Os exercícios principais ficam, com uma série a menos${x.c?', e o cardio fica em '+x.c[0]+' min':''}.${cut.length?' Fora hoje: '+cut.map(esc).join(', ')+'.':''}</p></div>`}else $('shortNote').innerHTML='';
@@ -670,7 +676,7 @@ function renderCycle(){const c=cycle();const src={claude:'feito pelo Claude',res
  renderDraft()}
 function renderDraft(){const p=$('prev');if(!draft){p.hidden=true;p.innerHTML='';return}p.hidden=false;
  const k0=startLoads(draft.plan),nk=Object.keys(k0).length;
- p.innerHTML=`<h3>Treino novo proposto</h3>${draft.nota?`<p class="note">${esc(draft.nota)}</p>`:''}<p class="note">${nk?'Onde você já fez o exercício, a carga de partida vem do seu melhor resultado, ajustada para as repetições e com 10% de folga. O app preenche esses kg quando você usar o treino.':'Nenhum destes exercícios aparece no seu histórico ainda, então anote o kg na primeira vez.'}</p>`+KEYS.map(k=>`<h4>Treino ${k} · ${T[k].n}</h4><ol>${draft.plan[k].map((o,i)=>`<li>${esc(o[0])}${k0[o[0]]!=null?` <em class="sk">começa com ${kgT(k0[o[0]])} kg</em>`:''} <span>${T[k].s[i][0]}×${esc(T[k].s[i][1])} · B: ${esc(o[1])} · C: ${esc(o[2])}</span></li>`).join('')}</ol>`).join('')+
+ p.innerHTML=`<h3>Treino novo proposto</h3>${draft.nota?`<p class="note">${esc(draft.nota)}</p>`:''}<details class="leadx"><summary>Como funciona</summary><p class="note">${nk?'Onde você já fez o exercício, a carga de partida vem do seu melhor resultado, ajustada para as repetições e com 10% de folga. O app preenche esses kg quando você usar o treino.':'Nenhum destes exercícios aparece no seu histórico ainda, então anote o kg na primeira vez.'}</p></details>`+KEYS.map(k=>`<h4>Treino ${k} · ${T[k].n}</h4><ol>${draft.plan[k].map((o,i)=>`<li>${esc(o[0])}${k0[o[0]]!=null?` <em class="sk">começa com ${kgT(k0[o[0]])} kg</em>`:''} <span>${T[k].s[i][0]}×${esc(T[k].s[i][1])} · B: ${esc(o[1])} · C: ${esc(o[2])}</span></li>`).join('')}</ol>`).join('')+
  `<div class="btns"><button class="primary" data-act="apply">Usar este treino a partir de hoje</button><button class="ghost" data-act="drop">Descartar</button></div>`}
 function renderAll(){fixAB();renderChips();renderHero();renderNewBlock();renderEx();renderCardio();renderBadge();if(tab==='semana')renderWeek();if(tab==='ciclo')renderCycle();if(tab==='peso')renderPeso();if(tab==='prog')renderProg();tick()}
 
@@ -822,7 +828,7 @@ function renderWkSum(){const m=monday(),W=S.hist.filter(h=>h.date>=m),done=new S
  $('wkSum').innerHTML=`<span class="plab">Esta semana</span><b class="wkbig">${nc} <small>de ${CORE.length} treinos${ex.length?' + '+ex.join(', ')+' extra':''}</small></b>
  <div class="wkdots">${KEYS.map(k=>`<span class="${done.has(k)?'on':''}${OPT(k)?' opt':''}" aria-label="Treino ${k}${OPT(k)?' (opcional)':''}${done.has(k)?' feito':OPT(k)?' não feito':' faltando'}">${k}</span>`).join('')}</div>
  <div class="wkstats"><div><span class="plab">Tempo</span><b>${real.length?tm:'–'}</b></div><div><span class="plab">Séries</span><b>${real.length?sets:'–'}</b></div><div><span class="plab">Cardio</span><b>${cd} <small>de ${cw.length}</small></b></div></div>
- <p class="pmeta wkst">${st?'Sequência: <b>'+st+' semana'+(st>1?'s':'')+' seguida'+(st>1?'s':'')+'</b> com os treinos fechados.':'Feche os '+CORE.length+' treinos nesta semana, ou use o '+(EX[0]||'E')+' para cobrir até 2 faltas, e comece sua sequência.'}</p>${W.some(h=>h.pre)?'<p class="note">Treinos só registrados (sem cronômetro) não entram no tempo e nas séries.</p>':''}`}
+ <p class="pmeta wkst">${st?'Sequência: <b>'+st+' semana'+(st>1?'s':'')+' seguida'+(st>1?'s':'')+'</b> com os treinos fechados.':'Feche os '+CORE.length+' treinos nesta semana, ou use o '+(EX[0]||'E')+' para cobrir até 2 faltas, e comece sua sequência.'}</p>${W.some(h=>h.pre)?'<details class="leadx"><summary>Como funciona</summary><p class="note">Treinos só registrados (sem cronômetro) não entram no tempo e nas séries.</p></details>':''}`}
 function renderEvo(){const names=[];for(const h of S.hist)if(h.ex)for(const n in h.ex)if(h.ex[n][0]!=null&&!names.includes(n))names.push(n);
  if(!names.length){$('evo').innerHTML='<p class="note evoempty">As cargas aparecem aqui depois que você finalizar um treino com o kg preenchido.</p>';return}
  const rows=names.map(n=>{const L=exLog(n).filter(x=>!x.del);return L.length?{n,L,w:L[L.length-1].w,last:L[L.length-1]}:null}).filter(Boolean).sort((a,b)=>a.w<b.w?-1:a.w>b.w?1:0);
