@@ -374,7 +374,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
-    <p class="note">Versão do app: 16/12, 15h20.</p>
+    <p class="note">Versão do app: 16/12, 15h30.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -650,9 +650,10 @@ function renderNewBlock(){const c=cycle(),el=$('newBlock');
  else if(isDeload())el.innerHTML=`<div class="banner"><b>Semana de descarga.</b> É a última semana do bloco: faça as mesmas séries e repetições com cerca de 60% da carga, para o corpo recuperar antes do treino novo. Faltam ${c.left} dia${c.left>1?'s':''} para trocar.<button class="ghost" data-act="nodel">Treinar normal esta semana</button></div>`;
  else if(c.over)el.innerHTML=`<div class="banner"><b>Já são 8 semanas neste treino.</b> Hora de trocar. O relatório do bloco está na aba Ciclo.<button class="ghost" data-act="goupd">Atualizar treino</button></div>`;
  else if(c.left<=7)el.innerHTML=`<div class="banner">Faltam ${c.left} dia${c.left>1?'s':''} para trocar o treino.</div>`;else el.innerHTML=''}
+function dur(ms){const m=Math.round(ms/6e4);return m<60?m+' min':Math.floor(m/60)+'h'+pad(m%60)}
 function hm(ms){const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())}
-function realDay(date){let b=null;for(const h of S.hist)if(h.date===date&&h.st&&KEYS.includes(h.w)&&(!b||h.st>b.st))b={w:h.w,st:h.st};const c=S.cur;if(c&&c.start&&c.date===date&&KEYS.includes(c.w)&&(!b||c.start>=b.st))b={w:c.w,st:c.start,live:1};return b}
-function renderWeek(){renderCal();const t=new Date().getDay(),m0=parse(monday()),tdy=ymd(new Date());$('days').innerHTML=[1,2,3,4,5,6,0].map(d=>{const v=S.sched[d],dt=new Date(m0);dt.setDate(dt.getDate()+(d+6)%7);const k=ymd(dt),r=k<=tdy?realDay(k):null,w=r?r.w:v[0],tm=r?hm(r.st):v[1];return `<div class="day${d===t?' today':''}${r?' real':''}"><b>${DN[d]}</b><select data-act="sw" data-d="${d}" aria-label="Treino de ${DN[d]}"${r?' disabled':''}>${['-'].concat(KEYS).map(k=>`<option value="${k}"${w===k?' selected':''}>${k==='-'?'Descanso':'Treino '+k+' · '+T[k].n.split(' (')[0]}</option>`).join('')}</select><input type="time" data-act="st" data-d="${d}" value="${esc(tm)}" aria-label="Horário de ${DN[d]}"${r||v[0]==='-'?' disabled':''}>${r?`<p class="dreal">${r.live?'Em andamento, começou':'Começou'} às ${tm}. Padrão do dia: ${v[0]==='-'?'descanso':'treino '+esc(v[0])+' às '+esc(v[1])}.</p>`:''}</div>`}).join('');
+function realDay(date){let b=null;for(const h of S.hist)if(h.date===date&&h.st&&KEYS.includes(h.w)&&(!b||h.st>b.st))b={w:h.w,st:h.st,en:h.st+(h.min||0)*6e4};const c=S.cur;if(c&&c.start&&c.date===date&&KEYS.includes(c.w)&&(!b||c.start>=b.st))b={w:c.w,st:c.start,live:1};return b}
+function renderWeek(){renderCal();const t=new Date().getDay(),m0=parse(monday()),tdy=ymd(new Date());$('days').innerHTML=[1,2,3,4,5,6,0].map(d=>{const v=S.sched[d],dt=new Date(m0);dt.setDate(dt.getDate()+(d+6)%7);const k=ymd(dt),r=k<=tdy?realDay(k):null,w=r?r.w:v[0],tm=r?hm(r.st):v[1];return `<div class="day${d===t?' today':''}${r?' real':''}"><b>${DN[d]}</b><select data-act="sw" data-d="${d}" aria-label="Treino de ${DN[d]}"${r?' disabled':''}>${['-'].concat(KEYS).map(k=>`<option value="${k}"${w===k?' selected':''}>${k==='-'?'Descanso':'Treino '+k+' · '+T[k].n.split(' (')[0]}</option>`).join('')}</select><input type="time" data-act="st" data-d="${d}" value="${esc(tm)}" aria-label="Horário de ${DN[d]}"${r||v[0]==='-'?' disabled':''}>${r?`<p class="dreal">${r.live?'Em andamento, começou às '+tm:'Das '+tm+' às '+hm(r.en)+' · '+dur(r.en-r.st)}. Padrão do dia: ${v[0]==='-'?'descanso':'treino '+esc(v[0])+' às '+esc(v[1])}.</p>`:''}</div>`}).join('');
  $('capSel').value=String(S.cap);$('cardioMode').value=S.cardioMode;renderWkSum()}
 function planRows(p){return KEYS.flatMap(k=>p[k].map(o=>`<tr><td>${k}</td><td>${esc(o[0])}</td><td>${esc(o[1])}</td><td>${esc(o[2])}</td></tr>`)).join('')}
 function renderCycle(){const c=cycle();const src={claude:'feito pelo Claude',reserva:'bloco pronto do app'}[blk().src]||'';
