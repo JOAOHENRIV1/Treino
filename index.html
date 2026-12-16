@@ -26,6 +26,7 @@
 :root[data-cor=terra]{--acc:light-dark(#9a4a12,#f0a06a);--accbg:light-dark(rgba(154,74,18,.13),rgba(240,160,106,.16));--glow:light-dark(rgba(190,100,40,.26),rgba(190,110,50,.2))}
 :root[data-cor=roxo]{--acc:light-dark(#6a3f8e,#bd9be0);--accbg:light-dark(rgba(106,63,142,.13),rgba(189,155,224,.16));--glow:light-dark(rgba(110,70,150,.24),rgba(120,80,160,.22))}
 :root[data-cor=grafite]{--acc:light-dark(#3d4148,#c9cdd5);--accbg:light-dark(rgba(61,65,72,.12),rgba(201,205,213,.14));--glow:light-dark(rgba(90,95,105,.2),rgba(120,125,135,.16))}
+body:has(.hello:not([hidden])) .tabbar{display:none}
 .hello{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--bg);padding:calc(40px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
 .hello .in{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .hello h1{font-size:34px}.hello .by{margin:-10px 0 8px;color:var(--mute);font:600 14px Inter,system-ui,sans-serif}
