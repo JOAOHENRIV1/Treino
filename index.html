@@ -146,6 +146,8 @@ section h2{font-size:26px;font-weight:800;margin:26px 0 6px}
 .lead{color:var(--mute);margin:0 0 14px;font-size:15px}
 .day{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.8em;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .day.today b{color:var(--acc)}
+.day .dreal{grid-column:2/-1;margin:-2px 0 0;font-size:.8rem;color:var(--mute)}
+.day.real select:disabled,.day.real input:disabled{opacity:1;color:var(--acc);font-weight:600}
 .day b{font-weight:600}
 .field{display:grid;gap:6px;margin:16px 0}
 .field span{font-size:13px;color:var(--mute)}
@@ -372,7 +374,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
-    <p class="note">Versão do app: 16/12, 14h35.</p>
+    <p class="note">Versão do app: 16/12, 15h20.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -648,7 +650,9 @@ function renderNewBlock(){const c=cycle(),el=$('newBlock');
  else if(isDeload())el.innerHTML=`<div class="banner"><b>Semana de descarga.</b> É a última semana do bloco: faça as mesmas séries e repetições com cerca de 60% da carga, para o corpo recuperar antes do treino novo. Faltam ${c.left} dia${c.left>1?'s':''} para trocar.<button class="ghost" data-act="nodel">Treinar normal esta semana</button></div>`;
  else if(c.over)el.innerHTML=`<div class="banner"><b>Já são 8 semanas neste treino.</b> Hora de trocar. O relatório do bloco está na aba Ciclo.<button class="ghost" data-act="goupd">Atualizar treino</button></div>`;
  else if(c.left<=7)el.innerHTML=`<div class="banner">Faltam ${c.left} dia${c.left>1?'s':''} para trocar o treino.</div>`;else el.innerHTML=''}
-function renderWeek(){renderCal();const t=new Date().getDay();$('days').innerHTML=[1,2,3,4,5,6,0].map(d=>{const v=S.sched[d];return `<div class="day${d===t?' today':''}"><b>${DN[d]}</b><select data-act="sw" data-d="${d}" aria-label="Treino de ${DN[d]}">${['-'].concat(KEYS).map(k=>`<option value="${k}"${v[0]===k?' selected':''}>${k==='-'?'Descanso':'Treino '+k+' · '+T[k].n.split(' (')[0]}</option>`).join('')}</select><input type="time" data-act="st" data-d="${d}" value="${esc(v[1])}" aria-label="Horário de ${DN[d]}"${v[0]==='-'?' disabled':''}></div>`}).join('');
+function hm(ms){const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function realDay(date){let b=null;for(const h of S.hist)if(h.date===date&&h.st&&KEYS.includes(h.w)&&(!b||h.st>b.st))b={w:h.w,st:h.st};const c=S.cur;if(c&&c.start&&c.date===date&&KEYS.includes(c.w)&&(!b||c.start>=b.st))b={w:c.w,st:c.start,live:1};return b}
+function renderWeek(){renderCal();const t=new Date().getDay(),m0=parse(monday()),tdy=ymd(new Date());$('days').innerHTML=[1,2,3,4,5,6,0].map(d=>{const v=S.sched[d],dt=new Date(m0);dt.setDate(dt.getDate()+(d+6)%7);const k=ymd(dt),r=k<=tdy?realDay(k):null,w=r?r.w:v[0],tm=r?hm(r.st):v[1];return `<div class="day${d===t?' today':''}${r?' real':''}"><b>${DN[d]}</b><select data-act="sw" data-d="${d}" aria-label="Treino de ${DN[d]}"${r?' disabled':''}>${['-'].concat(KEYS).map(k=>`<option value="${k}"${w===k?' selected':''}>${k==='-'?'Descanso':'Treino '+k+' · '+T[k].n.split(' (')[0]}</option>`).join('')}</select><input type="time" data-act="st" data-d="${d}" value="${esc(tm)}" aria-label="Horário de ${DN[d]}"${r||v[0]==='-'?' disabled':''}>${r?`<p class="dreal">${r.live?'Em andamento, começou':'Começou'} às ${tm}. Padrão do dia: ${v[0]==='-'?'descanso':'treino '+esc(v[0])+' às '+esc(v[1])}.</p>`:''}</div>`}).join('');
  $('capSel').value=String(S.cap);$('cardioMode').value=S.cardioMode;renderWkSum()}
 function planRows(p){return KEYS.flatMap(k=>p[k].map(o=>`<tr><td>${k}</td><td>${esc(o[0])}</td><td>${esc(o[1])}</td><td>${esc(o[2])}</td></tr>`)).join('')}
 function renderCycle(){const c=cycle();const src={claude:'feito pelo Claude',reserva:'bloco pronto do app'}[blk().src]||'';
@@ -696,7 +700,7 @@ $('startBtn').onclick=()=>{unlock();const c=cur();c.start=Date.now();c.date=ymd(
 $('finishBtn').onclick=()=>{const c=cur();if(c.cStart){c.cAcc+=(Date.now()-c.cStart)/1000;c.cStart=0}
  const nd=T[c.w].s.reduce((a,e,i)=>a+(c.sets[i]||[]).filter(Boolean).length,0);
  if(!nd&&!c.cDone&&c.cAcc<60){S.cur=fresh(c.w);stopRest();keepAwake(false);touch();renderAll();$('sMeta').textContent='Nenhuma série marcada, então o treino '+c.w+' não foi salvo.';return}
- const tot=T[c.w].s.reduce((a,e,i)=>a+sw(c,i),0),xc=T[c.w].c,exs={},prs=[],hits=[];T[c.w].s.forEach((e,i)=>{const st=c.sets[i]||[],n=st.filter(Boolean).length;if(n){const nm=opts(c.w,i)[c.alt[i]||0],lg=(c.log||{})[i]||{},ss=[];st.forEach((on,k)=>{if(on){const l=lg[k]||[S.kg[nm]??null,defR(e[1])];ss.push(l[2]?[l[0]??S.kg[nm]??null,l[1],l[2]]:[l[0]??S.kg[nm]??null,l[1]])}});const kgs=ss.map(x=>x[0]).filter(x=>x!=null);const old=bestOf(nm),nb=bestSet(ss);if(old&&nb&&nb.v>old.v+1e-9)prs.push(nm+' '+kgT(nb.kg)+' kg × '+nb.r);const g=(S.goals||{})[nm],gb=goalBest(nm,false);if(g!=null&&kgs.length&&Math.max(...kgs)>=g&&(gb==null||gb<g))hits.push(nm+' '+kgT(g)+' kg');exs[nm]=[kgs.length?Math.max(...kgs):(S.kg[nm]??null),n,sw(c,i),ss,grp(e[3])]}});S.hist.push({date:c.date,w:c.w,min:(Date.now()-c.start)/6e4,cardio:xc?c.cardio:'',cDone:xc?(c.cDone||c.cAcc>=xc[0]*60):false,cmin:Math.round(c.cAcc/60),sets:nd,ex:exs,...(isDeload()?{del:1}:{}),...(c.short?{short:1}:{})});S.hist=packHist(S.hist);
+ const tot=T[c.w].s.reduce((a,e,i)=>a+sw(c,i),0),xc=T[c.w].c,exs={},prs=[],hits=[];T[c.w].s.forEach((e,i)=>{const st=c.sets[i]||[],n=st.filter(Boolean).length;if(n){const nm=opts(c.w,i)[c.alt[i]||0],lg=(c.log||{})[i]||{},ss=[];st.forEach((on,k)=>{if(on){const l=lg[k]||[S.kg[nm]??null,defR(e[1])];ss.push(l[2]?[l[0]??S.kg[nm]??null,l[1],l[2]]:[l[0]??S.kg[nm]??null,l[1]])}});const kgs=ss.map(x=>x[0]).filter(x=>x!=null);const old=bestOf(nm),nb=bestSet(ss);if(old&&nb&&nb.v>old.v+1e-9)prs.push(nm+' '+kgT(nb.kg)+' kg × '+nb.r);const g=(S.goals||{})[nm],gb=goalBest(nm,false);if(g!=null&&kgs.length&&Math.max(...kgs)>=g&&(gb==null||gb<g))hits.push(nm+' '+kgT(g)+' kg');exs[nm]=[kgs.length?Math.max(...kgs):(S.kg[nm]??null),n,sw(c,i),ss,grp(e[3])]}});S.hist.push({date:c.date,w:c.w,st:c.start,min:(Date.now()-c.start)/6e4,cardio:xc?c.cardio:'',cDone:xc?(c.cDone||c.cAcc>=xc[0]*60):false,cmin:Math.round(c.cAcc/60),sets:nd,ex:exs,...(isDeload()?{del:1}:{}),...(c.short?{short:1}:{})});S.hist=packHist(S.hist);
  const hh=S.hist[S.hist.length-1];S.cur=null;stopRest();hideToast();wt=null;keepAwake(false);S.cur=fresh(nextPick());touch();renderAll();showSum(hh,tot,prs,hits);$('sMeta').textContent='Treino '+c.w+' salvo.'+(prs.length?' Novo recorde: '+prs.join('; ')+'.':'')+(hits.length?' Meta batida: '+hits.join('; ')+'.':'')+' Próximo: treino '+S.cur.w+'.'};
 $('hist').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=+b.dataset.del,h=S.hist[i];if(!h)return;
  ask('Apagar o treino '+h.w+' de '+br(h.date)+'?','Tem certeza? O treino '+h.w+' sai do histórico e deixa de contar como feito nesta semana.',()=>{const k=S.hist.indexOf(h);if(k>=0)S.hist.splice(k,1);touch();renderAll()},b)};
