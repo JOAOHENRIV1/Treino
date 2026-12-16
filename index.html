@@ -21,6 +21,23 @@
 --acc:light-dark(#56652b,#a9bb6e);--accbg:light-dark(rgba(110,128,60,.16),rgba(150,170,90,.16));--hot:light-dark(#d9481f,#ff6a3d);--hot2:light-dark(#f2a58c,#8a4330);--ok:light-dark(#2f7d55,#5fcf95);--warn:light-dark(#b45f06,#ffb057);
 --body:light-dark(#e6e7ea,#2c2e32);--mus:light-dark(#c3c5ca,#4a4d54);
 --hf:Manrope,system-ui,sans-serif}
+:root[data-cor=azul]{--acc:light-dark(#2a5f8f,#7fb2e0);--accbg:light-dark(rgba(42,95,143,.14),rgba(127,178,224,.16));--glow:light-dark(rgba(50,110,170,.28),rgba(60,120,180,.24))}
+:root[data-cor=vinho]{--acc:light-dark(#8a2f45,#e48ea4);--accbg:light-dark(rgba(138,47,69,.13),rgba(228,142,164,.16));--glow:light-dark(rgba(150,50,75,.24),rgba(160,60,85,.22))}
+:root[data-cor=terra]{--acc:light-dark(#9a4a12,#f0a06a);--accbg:light-dark(rgba(154,74,18,.13),rgba(240,160,106,.16));--glow:light-dark(rgba(190,100,40,.26),rgba(190,110,50,.2))}
+:root[data-cor=roxo]{--acc:light-dark(#6a3f8e,#bd9be0);--accbg:light-dark(rgba(106,63,142,.13),rgba(189,155,224,.16));--glow:light-dark(rgba(110,70,150,.24),rgba(120,80,160,.22))}
+:root[data-cor=grafite]{--acc:light-dark(#3d4148,#c9cdd5);--accbg:light-dark(rgba(61,65,72,.12),rgba(201,205,213,.14));--glow:light-dark(rgba(90,95,105,.2),rgba(120,125,135,.16))}
+.hello{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--bg);padding:calc(40px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
+.hello .in{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hello h1{font-size:34px}.hello .by{margin:-10px 0 8px;color:var(--mute);font:600 14px Inter,system-ui,sans-serif}
+.hello .field{display:flex;flex-direction:column;gap:6px}.hello .field span,.cores-lab{font:600 13px Inter,system-ui,sans-serif;color:var(--mute)}
+.cores{display:flex;flex-wrap:wrap;gap:10px}
+.cores button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;min-height:0;padding:4px 2px;font:500 12px Inter,system-ui,sans-serif;color:var(--mute)}
+.cores i{display:block;width:40px;height:40px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.cores button[aria-pressed=true]{color:var(--ink)}.cores button[aria-pressed=true] i{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
+.hello .primary{margin-top:8px;min-height:52px}.hello .primary:disabled{opacity:.45}
+.hi{display:block;margin:0 0 2px;font:600 13px Inter,system-ui,sans-serif;color:var(--mute)}
+.perso{margin:22px 0 8px;padding:16px;border:1px solid var(--line);border-radius:16px}
+.perso h2{font-size:20px;margin-bottom:12px}.perso .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.perso .field span{font:600 13px Inter,system-ui,sans-serif;color:var(--mute)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -172,7 +189,7 @@ th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padd
 [hidden]{display:none!important}
 /* vidro */
 :root{--glass:light-dark(rgba(255,255,255,.55),rgba(30,32,36,.5));--glass2:light-dark(rgba(255,255,255,.72),rgba(40,42,47,.62));--gline:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.1));--gshadow:light-dark(0 8px 30px rgba(40,30,20,.08),0 8px 30px rgba(0,0,0,.35));--bg:light-dark(#f3f1ee,#0c0d10)}
-body{background:radial-gradient(60% 45% at 10% 0%,light-dark(rgba(110,130,55,.32),rgba(110,135,55,.26)),transparent 70%),radial-gradient(50% 40% at 100% 35%,light-dark(rgba(180,170,120,.24),rgba(120,110,70,.16)),transparent 70%),radial-gradient(60% 40% at 30% 100%,light-dark(rgba(90,200,170,.18),rgba(60,180,150,.1)),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+body{background:radial-gradient(60% 45% at 10% 0%,var(--glow,light-dark(rgba(110,130,55,.32),rgba(110,135,55,.26))),transparent 70%),radial-gradient(50% 40% at 100% 35%,light-dark(rgba(180,170,120,.24),rgba(120,110,70,.16)),transparent 70%),radial-gradient(60% 40% at 30% 100%,light-dark(rgba(90,200,170,.18),rgba(60,180,150,.1)),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
 .glass,header.top,.hero,.ex,.cardio,.upd,.banner,#days,.how{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--gline);box-shadow:var(--gshadow),inset 0 1px 0 var(--gline)}
 header.top{position:relative;z-index:4;border-width:0 0 1px;padding-bottom:14px}
 .hero{border-radius:24px;padding:20px;margin:14px 0 12px}
@@ -309,9 +326,10 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
 <body>
 <div id="sc">
 <header class="top"><div class="wrap">
-  <div class="row"><h1>Treino ABCDE</h1><span class="badge" id="blockBadge">Bloco 1 · semana 1 de 8</span></div>
+  <span class="hi" id="hiName" hidden></span><div class="row"><h1>Treino ABCDE</h1><span class="badge" id="blockBadge">Bloco 1 · semana 1 de 8</span></div>
 </div></header>
 
+<div class="hello" id="hello" hidden><div class="in"><h1>Treino ABCDE</h1><p class="by">por João Henrique</p><label class="field"><span>Como você se chama?</span><input id="hlName" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Escolha a cor do app</span><div class="cores" id="hlCor" role="group" aria-label="Cor do app"></div><button type="button" class="primary" id="hlGo" disabled>Começar</button><p class="note">Tudo fica salvo só neste aparelho. Dá para mudar depois na aba Ciclo.</p></div></div>
 <main class="wrap">
   <section id="v-treino">
     <div class="chips" id="chips" aria-label="Escolher treino"></div>
@@ -392,8 +410,10 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <div class="field"><span>Início do bloco atual</span><input type="date" id="cyStart"></div>
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
+    <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
-    <p class="note">Versão do app: 16/12, 16h40.</p>
+    <p class="note">Treino ABCDE · por João Henrique</p>
+    <p class="note">Versão do app: 16/12, 17h.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -546,11 +566,12 @@ const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function monday(d){d=d?new Date(d):new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)}
 function defaults(){return{t:0,cap:60,cardioMode:'alt',
- blocks:[{start:'2026-12-15',src:'reserva',res:0,plan:clone(B1)}],
+ blocks:[{start:ymd(new Date()),src:'reserva',res:0,plan:clone(B1)}],
  sched:{1:['A','18:00'],2:['B','18:00'],3:['C','18:00'],4:['D','18:00'],5:['E','18:00'],6:['-','09:00'],0:['-','09:00']},
- kg:{},hist:[{date:'2026-12-14',w:'A',min:0,cardio:'',pre:1},{date:'2026-12-15',w:'B',min:0,cardio:'',pre:1}],cur:null,seen:1,fixAB:1}}
-let S=defaults(),stored=false;
-try{const raw=localStorage.getItem(LS);if(raw){S=Object.assign(defaults(),JSON.parse(raw));stored=!!S.t}}catch(e){}
+ kg:{},hist:[],cur:null,seen:1,fixAB:1}}
+let S=defaults(),stored=false,hadRaw=false;
+try{const raw=localStorage.getItem(LS);if(raw){S=Object.assign(defaults(),JSON.parse(raw));stored=!!S.t;hadRaw=true}}catch(e){}
+if(hadRaw&&!S.nome){S.nome='João';S.cor=S.cor||'musgo';save()}
 function fix(){for(const b of S.blocks||[])if(b.src==='reserva'&&RES[b.res])b.plan.C[0]=clone(RES[b.res].C[0])}
 fix();
 let tab='treino',restEnd=0,restTot=0,restLab='',ac=null,docRef=null,saving=false,pending=false,lock=null,sample=null,draft=null,busy=false;
@@ -688,7 +709,7 @@ function renderDraft(){const p=$('prev');if(!draft){p.hidden=true;p.innerHTML=''
  const k0=startLoads(draft.plan),nk=Object.keys(k0).length;
  p.innerHTML=`<h3>Treino novo proposto</h3>${draft.nota?`<p class="note">${esc(draft.nota)}</p>`:''}<details class="leadx"><summary>Como funciona</summary><p class="note">${nk?'Onde você já fez o exercício, a carga de partida vem do seu melhor resultado, ajustada para as repetições e com 10% de folga. O app preenche esses kg quando você usar o treino.':'Nenhum destes exercícios aparece no seu histórico ainda, então anote o kg na primeira vez.'}</p></details>`+KEYS.map(k=>`<h4>Treino ${k} · ${T[k].n}</h4><ol>${draft.plan[k].map((o,i)=>`<li>${esc(o[0])}${k0[o[0]]!=null?` <em class="sk">começa com ${kgT(k0[o[0]])} kg</em>`:''} <span>${T[k].s[i][0]}×${esc(T[k].s[i][1])} · B: ${esc(o[1])} · C: ${esc(o[2])}</span></li>`).join('')}</ol>`).join('')+
  `<div class="btns"><button class="primary" data-act="apply">Usar este treino a partir de hoje</button><button class="ghost" data-act="drop">Descartar</button></div>`}
-function renderAll(){fixAB();renderChips();renderHero();renderNewBlock();renderBkNote();renderEx();renderCardio();renderBadge();if(tab==='semana')renderWeek();if(tab==='ciclo')renderCycle();if(tab==='peso')renderPeso();if(tab==='prog')renderProg();tick()}
+function renderAll(){fixAB();if(typeof renderName==='function'&&$('hiName')){try{applyCor(S.cor);renderName()}catch(e){}}renderChips();renderHero();renderNewBlock();renderBkNote();renderEx();renderCardio();renderBadge();if(tab==='semana')renderWeek();if(tab==='ciclo')renderCycle();if(tab==='peso')renderPeso();if(tab==='prog')renderProg();tick()}
 
 function ring(id,f){$(id).style.width=(100*Math.max(0,Math.min(1,f||0)))+'%'}
 function tick(){const c=cur(),el=c.start?(Date.now()-c.start)/1000:0,cp=capOf(c),cap=cp*60;
@@ -984,7 +1005,7 @@ function tryRestore(t,from){let o;try{o=JSON.parse(String(t).replace(/^﻿/,'').
  const d=o&&o.app==='treinoABCDE'&&o.data&&typeof o.data==='object'?clone(o.data):null;
  const okB=d&&Array.isArray(d.blocks)&&d.blocks.length&&d.blocks.every(b=>b&&typeof b.start==='string'&&b.plan&&KEYS.every(k=>Array.isArray(b.plan[k])&&b.plan[k].length===T[k].s.length));
  if(!okB||!Array.isArray(d.hist)||!d.sched){rsMsg('Esse arquivo não é um backup do Treino ABCDE.');return}
- d.hist=d.hist.filter(h=>h&&typeof h.date==='string'&&KEYS.includes(h.w));const n=d.hist.length;if(typeof o.saved==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.saved)&&!(d.lastBk>=o.saved))d.lastBk=o.saved;delete d.bkSnz;
+ d.hist=d.hist.filter(h=>h&&typeof h.date==='string'&&KEYS.includes(h.w));const n=d.hist.length;if(typeof o.saved==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.saved)&&!(d.lastBk>=o.saved))d.lastBk=o.saved;delete d.bkSnz;if(!d.nome&&S.nome){d.nome=S.nome;if(!d.cor)d.cor=S.cor}
  ask('Restaurar o backup de '+(typeof o.saved==='string'?br(o.saved):'data desconhecida')+'?','Os dados de agora serão trocados pelos do arquivo, com '+n+' treino'+(n===1?'':'s')+' no histórico. Uma cópia dos dados de agora fica guardada neste aparelho.',()=>{
   try{localStorage.setItem(LS+'.antes',JSON.stringify(S))}catch(e){}S=Object.assign(defaults(),d);S.cur=null;S.fixAB=1;fix();S.t=Date.now();draft=null;touch();renderAll();rsMsg('Backup restaurado, com '+n+' treino'+(n===1?'':'s')+' no histórico.');$('rsTx').value=''},from,'Restaurar')}
 
@@ -1112,6 +1133,20 @@ $('prev').onclick=e=>{const b=e.target.closest('[data-act]');if(!b||!draft)retur
 
 addEventListener('pagehide',()=>{if(pending){clearTimeout(queueSync.h);push()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pending){clearTimeout(queueSync.h);push()}if(document.visibilityState==='visible'){if(cur().start)keepAwake(true);tick()}});
+
+const CORES={musgo:['Musgo','#56652b','#3A451C'],azul:['Azul','#2a5f8f','#1d3a55'],vinho:['Vinho','#8a2f45','#4a1824'],terra:['Terracota','#9a4a12','#5a2e10'],roxo:['Roxo','#6a3f8e','#35204a'],grafite:['Grafite','#3d4148','#2a2d32']};
+function applyCor(k){if(!CORES[k])k='musgo';const r=document.documentElement;if(k==='musgo')r.removeAttribute('data-cor');else r.setAttribute('data-cor',k);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',CORES[k][2])}
+function corBtns(el,sel){el.innerHTML=Object.entries(CORES).map(([k,v])=>`<button type="button" data-cor="${k}" aria-pressed="${k===sel}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('')}
+function renderName(){const n=(S.nome||'').trim(),h=$('hiName');if(n)$('hello').hidden=true;h.hidden=!n;h.textContent=n?'Olá, '+n:'';if(document.activeElement!==$('nmIn'))$('nmIn').value=n;corBtns($('corSet'),S.cor||'musgo')}
+let hlCor='musgo';
+function openHello(){corBtns($('hlCor'),hlCor);$('hello').hidden=false}
+$('hlCor').onclick=e=>{const b=e.target.closest('[data-cor]');if(!b)return;hlCor=b.dataset.cor;applyCor(hlCor);corBtns($('hlCor'),hlCor)};
+$('hlName').oninput=()=>{$('hlGo').disabled=!$('hlName').value.trim()};
+$('hlName').onkeydown=e=>{if(e.key==='Enter'&&!$('hlGo').disabled)$('hlGo').click()};
+$('hlGo').onclick=()=>{const n=$('hlName').value.trim().slice(0,30);if(!n)return;S.nome=n;S.cor=hlCor;touch();$('hello').hidden=true;renderName()};
+$('corSet').onclick=e=>{const b=e.target.closest('[data-cor]');if(!b)return;S.cor=b.dataset.cor;applyCor(S.cor);touch();renderName()};
+$('nmIn').onchange=()=>{const n=$('nmIn').value.trim().slice(0,30);if(!n){$('nmIn').value=S.nome||'';return}S.nome=n;touch();renderName()};
+applyCor(S.cor);renderName();if(!S.nome)openHello();
 renderAll();sndUI();if(cur().start)keepAwake(true);checkPlan();try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkPlan()});
 
 (async()=>{try{const cl=window.claude;if(!cl)return;
