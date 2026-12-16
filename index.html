@@ -393,7 +393,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
-    <p class="note">Versão do app: 16/12, 16h35.</p>
+    <p class="note">Versão do app: 16/12, 16h40.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -984,7 +984,7 @@ function tryRestore(t,from){let o;try{o=JSON.parse(String(t).replace(/^﻿/,'').
  const d=o&&o.app==='treinoABCDE'&&o.data&&typeof o.data==='object'?clone(o.data):null;
  const okB=d&&Array.isArray(d.blocks)&&d.blocks.length&&d.blocks.every(b=>b&&typeof b.start==='string'&&b.plan&&KEYS.every(k=>Array.isArray(b.plan[k])&&b.plan[k].length===T[k].s.length));
  if(!okB||!Array.isArray(d.hist)||!d.sched){rsMsg('Esse arquivo não é um backup do Treino ABCDE.');return}
- d.hist=d.hist.filter(h=>h&&typeof h.date==='string'&&KEYS.includes(h.w));const n=d.hist.length;
+ d.hist=d.hist.filter(h=>h&&typeof h.date==='string'&&KEYS.includes(h.w));const n=d.hist.length;if(typeof o.saved==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.saved)&&!(d.lastBk>=o.saved))d.lastBk=o.saved;delete d.bkSnz;
  ask('Restaurar o backup de '+(typeof o.saved==='string'?br(o.saved):'data desconhecida')+'?','Os dados de agora serão trocados pelos do arquivo, com '+n+' treino'+(n===1?'':'s')+' no histórico. Uma cópia dos dados de agora fica guardada neste aparelho.',()=>{
   try{localStorage.setItem(LS+'.antes',JSON.stringify(S))}catch(e){}S=Object.assign(defaults(),d);S.cur=null;S.fixAB=1;fix();S.t=Date.now();draft=null;touch();renderAll();rsMsg('Backup restaurado, com '+n+' treino'+(n===1?'':'s')+' no histórico.');$('rsTx').value=''},from,'Restaurar')}
 
