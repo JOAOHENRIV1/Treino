@@ -27,6 +27,7 @@
 :root[data-cor=roxo]{--acc:light-dark(#6a3f8e,#bd9be0);--accbg:light-dark(rgba(106,63,142,.13),rgba(189,155,224,.16));--glow:light-dark(rgba(110,70,150,.24),rgba(120,80,160,.22))}
 :root[data-cor=grafite]{--acc:light-dark(#3d4148,#c9cdd5);--accbg:light-dark(rgba(61,65,72,.12),rgba(201,205,213,.14));--glow:light-dark(rgba(90,95,105,.2),rgba(120,125,135,.16))}
 body:has(.hello:not([hidden])) .tabbar{display:none}
+.icrow{display:flex;align-items:center;gap:14px;margin-top:12px}.icprev{flex:none;width:64px;height:64px;border-radius:15px;box-shadow:0 2px 8px rgba(0,0,0,.18)}.icnote{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
 .hello{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--bg);padding:calc(40px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
 .hello .in{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .hello h1{font-size:34px}.hello .by{margin:-10px 0 8px;color:var(--mute);font:600 14px Inter,system-ui,sans-serif}
@@ -330,7 +331,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
   <span class="hi" id="hiName" hidden></span><div class="row"><h1>Treino ABCDE</h1><span class="badge" id="blockBadge">Bloco 1 · semana 1 de 8</span></div>
 </div></header>
 
-<div class="hello" id="hello" hidden><div class="in"><h1>Treino ABCDE</h1><p class="by">por João Henrique</p><label class="field"><span>Como você se chama?</span><input id="hlName" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Escolha a cor do app</span><div class="cores" id="hlCor" role="group" aria-label="Cor do app"></div><button type="button" class="primary" id="hlGo" disabled>Começar</button><p class="note">Tudo fica salvo só neste aparelho. Dá para mudar depois na aba Ciclo.</p></div></div>
+<div class="hello" id="hello" hidden><div class="in"><h1>Treino ABCDE</h1><p class="by">por João Henrique</p><label class="field"><span>Como você se chama?</span><input id="hlName" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Escolha a cor do app</span><div class="cores" id="hlCor" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Assim fica o ícone na Tela de Início. Depois de adicionado, ele só muda se você remover o app e adicionar de novo. Antes disso, faça o backup na aba Progresso e restaure depois.</p></div><button type="button" class="primary" id="hlGo" disabled>Começar</button><p class="note">Tudo fica salvo só neste aparelho. Dá para mudar depois na aba Ciclo.</p></div></div>
 <main class="wrap">
   <section id="v-treino">
     <div class="chips" id="chips" aria-label="Escolher treino"></div>
@@ -411,10 +412,10 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <div class="field"><span>Início do bloco atual</span><input type="date" id="cyStart"></div>
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
-    <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div></div>
+    <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Prévia do ícone nesta cor. O ícone da Tela de Início fica com a cor de quando o app foi adicionado. Para trocar: faça o backup na aba Progresso, remova o app da Tela de Início, adicione de novo pelo Safari e restaure o backup.</p></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
     <p class="note">Treino ABCDE · por João Henrique</p>
-    <p class="note">Versão do app: 16/12, 17h.</p>
+    <p class="note">Versão do app: 16/12, 17h15.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -1135,7 +1136,8 @@ addEventListener('pagehide',()=>{if(pending){clearTimeout(queueSync.h);push()}})
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pending){clearTimeout(queueSync.h);push()}if(document.visibilityState==='visible'){if(cur().start)keepAwake(true);tick()}});
 
 const CORES={musgo:['Musgo','#56652b','#3A451C'],azul:['Azul','#2a5f8f','#1d3a55'],vinho:['Vinho','#8a2f45','#4a1824'],terra:['Terracota','#9a4a12','#5a2e10'],roxo:['Roxo','#6a3f8e','#35204a'],grafite:['Grafite','#3d4148','#2a2d32']};
-function applyCor(k){if(!CORES[k])k='musgo';const r=document.documentElement;if(k==='musgo')r.removeAttribute('data-cor');else r.setAttribute('data-cor',k);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',CORES[k][2])}
+function applyCor(k){if(!CORES[k])k='musgo';const r=document.documentElement;if(k==='musgo')r.removeAttribute('data-cor');else r.setAttribute('data-cor',k);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',CORES[k][2]);icons(k)}
+function icons(k){const a=document.querySelector('link[rel=apple-touch-icon]'),f=document.querySelector('link[rel=icon]');if(a)a.setAttribute('href','icons/'+k+'-180.png');if(f)f.setAttribute('href','icons/'+k+'-192.png');for(const i of document.querySelectorAll('.icprev'))i.src='icons/'+k+'-180.png'}
 function corBtns(el,sel){el.innerHTML=Object.entries(CORES).map(([k,v])=>`<button type="button" data-cor="${k}" aria-pressed="${k===sel}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('')}
 function renderName(){const n=(S.nome||'').trim(),h=$('hiName');if(n)$('hello').hidden=true;h.hidden=!n;h.textContent=n?'Olá, '+n:'';if(document.activeElement!==$('nmIn'))$('nmIn').value=n;corBtns($('corSet'),S.cor||'musgo')}
 let hlCor='musgo';
