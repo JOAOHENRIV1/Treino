@@ -284,6 +284,9 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
 .upd .leadx,.pcard .leadx{margin:6px 0 0}
 .leadx summary{min-height:32px;box-sizing:border-box}
 .bitx{flex:1;min-width:0}
+.leadx.exx{margin:6px 0 0}
+.leadx.exx summary{min-height:28px;padding:2px 0;font-size:13px}
+.leadx.exx .prevkg{margin-top:0}
 .bitx .leadx{margin:0}
 .bitx .leadx summary{padding:2px 0;min-height:28px;font-size:13px}
 .cd[data-d]{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:transform .15s}.cd[data-d].hold{transform:scale(.9)}.calhint{margin:10px 0 0;font-size:13px}
@@ -383,7 +386,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
-    <p class="note">Versão do app: 16/12, 16h.</p>
+    <p class="note">Versão do app: 16/12, 16h05.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -805,7 +808,7 @@ const kgT=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
 function exLog(nm){const out=[];for(const h of S.hist){const r=h.ex&&h.ex[nm];if(r&&r[0]!=null)out.push({del:h.del,date:h.date,w:h.w,kg:r[0],done:r[1],tot:r[2],ss:r[3]})}return out}
 function lastEx(nm){const L=exLog(nm),today=cur().date;for(let i=L.length-1;i>=0;i--)if(!L[i].del&&(L[i].date!==today||!cur().start))return L[i];return null}
 const step=kg=>kg<20?1:2.5;
-function prevLine(nm){if(isDeload())return delLine(nm);const l=lastEx(nm);if(!l)return'<p class="prevkg">Anote o kg e, no próximo treino, aparece aqui a carga da última vez.</p>';
+function prevLine(nm){if(isDeload())return delLine(nm);const l=lastEx(nm);if(!l)return'<details class="leadx exx"><summary>Como funciona</summary><p class="prevkg">Anote o kg e, no próximo treino, aparece aqui a carga da última vez.</p></details>';
  const ss=l.ss&&l.ss.length?l.ss:null,same=ss&&ss.every(x=>x[0]===ss[0][0]);const base='Última vez: <b>'+(ss?(same?kgT(ss[0][0]??l.kg)+' kg × '+ss.map(x=>x[1]).join(', '):ss.map(x=>(x[0]==null?'–':kgT(x[0]))+'×'+x[1]).join(', ')):kgT(l.kg)+' kg')+'</b> em '+br(l.date).slice(0,5)+'.';
  const ef=ss?ss.map(x=>x[2]).filter(Boolean):[];if(ef.includes(3))return'<p class="prevkg">'+base+' Você marcou como difícil, então mantenha a carga até ficar ok.</p>';
  if(l.done>=l.tot&&ef.length&&ef.every(x=>x===1)){const nx=Math.round((l.kg+2*step(l.kg))*10)/10;return'<p class="prevkg">'+base+' Foi fácil em todas as séries, então dá para subir mais. <button class="usekg" data-act="usekg" data-n="'+esc(nm)+'" data-v="'+nx+'">Usar '+kgT(nx)+' kg</button></p>'}
