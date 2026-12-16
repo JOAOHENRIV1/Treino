@@ -325,6 +325,49 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
 .sk{font-style:normal;font-size:13px;color:var(--acc);font-weight:600}
 .tx{width:100%;font:15px/1.4 Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;background:var(--glass2);color:var(--ink);padding:10px 12px;resize:vertical}
 .rsbox{margin-top:14px}.rsbox input[type=file]{padding:10px 12px;width:100%}.rsbox .ghost{min-height:44px}
+/* vidro fosco (16/12 21h30) */
+:root,:root[data-theme]{color-scheme:dark;
+--bg:#0a0b0d;--ink:#f2f3ef;--mute:rgba(236,238,232,.6);--line:rgba(255,255,255,.12);--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.1);
+--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.1);--gline:rgba(255,255,255,.14);--ghi:rgba(255,255,255,.22);
+--gshadow:0 14px 40px rgba(0,0,0,.45);--blob:color-mix(in srgb,var(--acc) 62%,transparent);--blob2:color-mix(in srgb,var(--acc) 28%,transparent)}
+body{background:radial-gradient(70% 50% at 15% -5%,var(--blob2),transparent 70%),radial-gradient(60% 45% at 105% 60%,rgba(255,255,255,.05),transparent 70%),linear-gradient(180deg,#121316 0%,#0a0b0d 55%,#08090a 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;z-index:-1;pointer-events:none;left:50%;top:38%;width:62vmin;height:78vmin;margin:-39vmin 0 0 -31vmin;border-radius:46% 54% 40% 60%/55% 40% 60% 45%;background:radial-gradient(closest-side,var(--blob),transparent);filter:blur(44px);opacity:.75;transform:rotate(-18deg)}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;left:-20vmin;bottom:-10vmin;width:70vmin;height:50vmin;border-radius:50%;background:radial-gradient(closest-side,var(--blob2),transparent);filter:blur(50px)}
+.glass,.hero,.ex,.cardio,.upd,.banner,#days,.pcard,.lst,.fold summary,.perso,table,.askBox,.sumBox,.dxBox{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--gline);box-shadow:var(--gshadow),inset 0 1px 0 var(--ghi)}
+.hero,.cardio,.upd,.pcard,.perso{border-radius:28px}.ex{border-radius:24px}.lst,#days,table{border-radius:22px}
+header.top{background:rgba(10,11,13,.45);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:0;border-bottom:1px solid var(--gline);box-shadow:none}
+.how,.thumb,.exmore,.sumg div{background:var(--glass2);border:1px solid var(--gline)}
+.banner{background:color-mix(in srgb,var(--acc) 16%,rgba(255,255,255,.05))}
+.askBox{background:rgba(28,30,34,.72)}
+.ask{background:rgba(0,0,0,.5)}
+.hello{background:transparent;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+.chip,.set,.kgs,.lg,.del,.reff button,.rctl button,.ghost,.seg,input,select,textarea,.wkdots span{background:var(--glass2);border-color:var(--gline);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.chip.done{background:rgba(255,255,255,.04)}
+.chip[aria-pressed=true],.set.on,.wkdots .on{background:var(--acc);border-color:var(--acc);color:#111309;box-shadow:0 0 22px var(--blob2)}
+.primary{color:#111309;box-shadow:0 8px 26px var(--blob2),inset 0 1px 0 rgba(255,255,255,.35)}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.9);color:#111309}
+.wh{background:color-mix(in srgb,var(--acc) 14%,rgba(255,255,255,.06));border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
+.hero{border-bottom:1px solid var(--gline)}
+.ex{border-bottom:1px solid var(--gline)}
+.toast{background:rgba(32,34,38,.72);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--gline)}
+.rfull{background:rgba(10,11,13,.62)}
+.rest{inset:0 0 calc(86px + env(safe-area-inset-bottom))}
+.rest.min{inset:auto 10px calc(90px + env(safe-area-inset-bottom)) 10px}
+.rest.min .rmini{background:rgba(32,34,38,.7);border:1px solid var(--gline);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+.incpop{background:rgba(32,34,38,.72)}
+/* barra de abas: pílula de vidro só com ícones */
+.tabbar{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);gap:4px;padding:6px;border:1px solid var(--gline);border-radius:999px;background:rgba(30,32,36,.5);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 var(--ghi);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.tabbar button{flex:none;width:54px;height:54px;min-height:0;max-width:none;padding:0;border-radius:50%;border:1px solid transparent;color:rgba(236,238,232,.62);transition:background .18s,color .18s,border-color .18s,transform .18s;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.tabbar svg{width:26px;height:26px;padding:0;background:none!important;stroke-width:1.9}
+.tabbar span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tabbar button[aria-selected=true]{color:var(--acc);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 var(--ghi),0 0 20px var(--blob2)}
+.tabbar button.hov{background:rgba(255,255,255,.16);color:var(--ink);transform:scale(1.08)}
+.tabbar.scrub{transform:translateX(-50%) scale(1.03);transition:transform .15s}
+.tabtip{position:fixed;z-index:46;left:0;bottom:calc(88px + env(safe-area-inset-bottom));padding:8px 14px;border-radius:999px;background:rgba(245,246,242,.9);color:#121316;font:600 14px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .12s,left .1s ease-out}
+.tabtip.on{opacity:1}
+.btns:has(#startBtn:not([hidden])){flex-wrap:nowrap}.btns #startBtn{flex:1 1 auto;padding:0 16px;white-space:nowrap}.wh{flex:0 1 auto;min-height:48px;padding:0 14px;font-size:15px;white-space:nowrap}.wh svg{flex:none}@media(max-width:370px){.whx{display:none}}
+@media(prefers-reduced-motion:reduce){.tabbar button,.tabtip{transition:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(28,30,34,.94);--glass2:rgba(40,42,47,.96)}.tabbar{background:rgba(30,32,36,.96)}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -352,7 +395,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
         <button class="primary" id="startBtn">Iniciar treino</button>
         <button class="ghost" id="finishBtn" hidden>Finalizar treino</button>
         <button class="ghost" id="resetBtn" hidden>Zerar</button>
-        <button class="ghost wh" id="whBtn" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Check-in Wellhub</button>
+        <button class="ghost wh" id="whBtn" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="whx">Check-in </span>Wellhub</button>
       </div>
       <p class="whn" id="whNote" hidden>Não abriu? <a href="https://apps.apple.com/br/app/wellhub-gympass/id703761434">Abrir o Wellhub na App Store</a></p>
     </div>
@@ -419,7 +462,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Prévia do ícone nesta cor. O ícone da Tela de Início fica com a cor de quando o app foi adicionado. Para trocar: faça o backup na aba Progresso, remova o app da Tela de Início, adicione de novo pelo Safari e restaure o backup.</p></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
     <p class="note">Treino ABCDE · por João Henrique</p>
-    <p class="note">Versão do app: 16/12, 21h.</p>
+    <p class="note">Versão do app: 16/12, 21h30.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -1165,6 +1208,19 @@ renderAll();sndUI();if(cur().start)keepAwake(true);checkPlan();try{if('serviceWo
  else if(S.t&&!(snap.metadata&&snap.metadata.fromCache))queueSync();
  $('syncNote').textContent='Progresso salvo na sua conta e neste aparelho.'}catch(e){}})();
 }
+</script>
+<script>(()=>{const bar=document.querySelector('.tabbar');if(!bar)return;const tip=document.createElement('div');tip.className='tabtip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
+const btns=[...bar.querySelectorAll('button')];let timer=0,scrub=false,hov=null,skip=0,pid=null;
+const at=x=>{let best=null,d=1e9;for(const b of btns){const r=b.getBoundingClientRect(),c=r.left+r.width/2,e=Math.abs(x-c);if(e<d){d=e;best=b}}return best};
+const show=b=>{if(hov===b)return;if(hov)hov.classList.remove('hov');hov=b;b.classList.add('hov');const r=b.getBoundingClientRect();tip.textContent=b.textContent.trim();tip.style.left=(r.left+r.width/2)+'px';tip.classList.add('on')};
+const end=go=>{clearTimeout(timer);if(scrub){scrub=false;bar.classList.remove('scrub');tip.classList.remove('on');skip=Date.now();const b=hov;if(hov)hov.classList.remove('hov');hov=null;if(go&&b)b.click()}pid=null};
+bar.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;pid=e.pointerId;clearTimeout(timer);timer=setTimeout(()=>{scrub=true;bar.classList.add('scrub');try{bar.setPointerCapture(pid)}catch(_){}show(at(e.clientX));if(navigator.vibrate)navigator.vibrate(8)},320)});
+bar.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;if(scrub){e.preventDefault();show(at(e.clientX))}});
+bar.addEventListener('pointerup',e=>{if(e.pointerId===pid)end(true)});
+bar.addEventListener('pointercancel',()=>end(false));
+bar.addEventListener('click',e=>{if(e.isTrusted&&Date.now()-skip<600){e.preventDefault();e.stopImmediatePropagation()}},true);
+bar.addEventListener('contextmenu',e=>e.preventDefault());
+for(const b of btns)b.title='';})();
 </script>
 </body>
 </html>
