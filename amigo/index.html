@@ -399,7 +399,7 @@ header.top{background:rgba(10,11,13,.45);-webkit-backdrop-filter:blur(26px) satu
     <div id="newBlock"></div>
     <div id="bkNote"></div>
     <div class="hero">
-      <div class="htop"><h2 id="wTitle">Treino C</h2><div class="seg mode" id="modeSeg" role="group" aria-label="Duração do treino"><button type="button" data-m="full" aria-pressed="true">Completo</button><button type="button" data-m="short" aria-pressed="false" aria-label="Curto, cerca de 40 minutos">Curto</button></div></div>
+      <div class="htop"><h2 id="wTitle">Treino C</h2><div class="seg mode" id="modeSeg" role="group" aria-label="Duração do treino"><button type="button" data-m="full" aria-pressed="true" aria-label="4 séries em cada exercício">4 séries</button><button type="button" data-m="short" aria-pressed="false" aria-label="Sem tempo: 3 séries em cada exercício">3 séries</button></div></div>
       <div class="sub" id="wSub"></div>
       <div class="stats">
         <div><span>Tempo</span><b id="sClock">00:00 <small>/ 60:00</small></b><div class="line"><i id="lnM"></i></div></div>
@@ -478,7 +478,7 @@ header.top{background:rgba(10,11,13,.45);-webkit-backdrop-filter:blur(26px) satu
     <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Prévia do ícone nesta cor. O ícone da Tela de Início fica com a cor de quando o app foi adicionado. Para trocar: faça o backup na aba Progresso, remova o app da Tela de Início, adicione de novo pelo Safari e restaure o backup.</p></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
     <p class="note">Treino ABCDE · por João Henrique</p>
-    <p class="note">Versão do app: 16/12, 22h50.</p>
+    <p class="note">Versão do app: 16/12, 23h10.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -532,11 +532,11 @@ header.top{background:rgba(10,11,13,.45);-webkit-backdrop-filter:blur(26px) satu
 {
 // Estrutura fixa (do PDF): séries, reps, descanso e cardio por posição.
 const T={
-A:{n:'Peito, tríceps e abdômen',r:'Descanso máx. 60s',c:[15,18],s:[[4,'8–10',60,'peito, composto'],[3,'10',60,'peito superior'],[3,'12',60,'peito, isolador'],[3,'10–12',60,'tríceps'],[3,'10',60,'tríceps'],[2,'40s',60,'abdômen, isometria']]},
-B:{n:'Costas e bíceps',r:'Descanso máx. 60s',c:[12,15],s:[[4,'8–10',60,'costas, puxada vertical'],[3,'10–12',60,'costas, remada'],[3,'8–10',60,'costas, remada pesada'],[3,'10',60,'bíceps'],[2,'12',60,'bíceps ou braquial']]},
-C:{n:'Pernas e glúteos',r:'Descanso 75s nos pesados, 60s nos demais · sem cardio',c:null,s:[[4,'8–12',75,'quadríceps e glúteo, composto'],[3,'10–12',60,'posterior de coxa'],[3,'12',60,'quadríceps'],[3,'10',75,'glúteo'],[3,'12–15',60,'panturrilha']]},
-D:{n:'Ombros e abdômen',r:'Descanso máx. 60s',c:[18,20],s:[[4,'8–10',60,'ombro, desenvolvimento'],[3,'12',60,'deltoide lateral'],[2,'12',60,'deltoide anterior'],[3,'12',60,'deltoide posterior'],[3,'15',60,'abdômen'],[2,'12',60,'abdômen inferior']]},
-E:{n:'Full body metabólico (opcional)',r:'Descanso 45 a 60s',c:[10,12],s:[[3,'12',45,'pernas'],[3,'12',45,'peito'],[3,'12',45,'costas'],[3,'12',45,'ombros'],[3,'30–40s',45,'abdômen, isometria']]}};
+A:{n:'Peito, tríceps e abdômen',r:'Descanso máx. 60s',c:[15,18],s:[[4,'8–10',60,'peito, composto'],[4,'10',60,'peito superior'],[4,'12',60,'peito, isolador'],[4,'10–12',60,'tríceps'],[4,'10',60,'tríceps'],[4,'40s',60,'abdômen, isometria']]},
+B:{n:'Costas e bíceps',r:'Descanso máx. 60s',c:[12,15],s:[[4,'8–10',60,'costas, puxada vertical'],[4,'10–12',60,'costas, remada'],[4,'8–10',60,'costas, remada pesada'],[4,'10',60,'bíceps'],[4,'12',60,'bíceps ou braquial']]},
+C:{n:'Pernas e glúteos',r:'Descanso 75s nos pesados, 60s nos demais · sem cardio',c:null,s:[[4,'8–12',75,'quadríceps e glúteo, composto'],[4,'10–12',60,'posterior de coxa'],[4,'12',60,'quadríceps'],[4,'10',75,'glúteo'],[4,'12–15',60,'panturrilha']]},
+D:{n:'Ombros e abdômen',r:'Descanso máx. 60s',c:[18,20],s:[[4,'8–10',60,'ombro, desenvolvimento'],[4,'12',60,'deltoide lateral'],[4,'12',60,'deltoide anterior'],[4,'12',60,'deltoide posterior'],[4,'15',60,'abdômen'],[4,'12',60,'abdômen inferior']]},
+E:{n:'Full body metabólico (opcional)',r:'Descanso 45 a 60s',c:[10,12],s:[[4,'12',45,'pernas'],[4,'12',45,'peito'],[4,'12',45,'costas'],[4,'12',45,'ombros'],[4,'30–40s',45,'abdômen, isometria']]}};
 const KEYS=Object.keys(T);
 // Bloco que começa hoje (novo em relação ao PDF) e bloco reserva.
 const B1={
@@ -655,11 +655,11 @@ function fresh(w){return{w,date:ymd(new Date()),start:0,sets:{},alt:{},cardio:au
 function cur(){if(!S.cur||(!S.cur.start&&S.cur.date!==ymd(new Date())))S.cur=fresh(nextPick());return S.cur}
 function estimate(w){const x=T[w];let s=0;for(const e of x.s)s+=e[0]*(40+e[2]);return Math.round(s/60+x.s.length*1.5+(x.c?x.c[1]:0))}
 const SHORT=40;
-function shortPlan(w){const x=T[w],n=x.s.map(e=>Math.max(2,e[0]-1)),cm=x.c?x.c[0]:0,est=()=>Math.round(n.reduce((a,v,i)=>a+v*(40+x.s[i][2]),0)/60+n.filter(v=>v>0).length*1.5+cm);
- for(let i=n.length-1;est()>SHORT&&i>=3;i--)n[i]=0;return{n,min:est()}}
+function shortPlan(w){const x=T[w],n=x.s.map(e=>Math.min(3,e[0])),cm=x.c?x.c[0]:0,est=()=>Math.round(n.reduce((a,v,i)=>a+v*(40+x.s[i][2]),0)/60+n.filter(v=>v>0).length*1.5+cm);
+ return{n,min:est()}}
 function sw(c,i){const full=T[c.w].s[i][0];if(!c.short)return full;const st=c.sets[i]||[];let m=0;st.forEach((on,k)=>{if(on)m=k+1});return Math.min(full,Math.max(shortPlan(c.w).n[i],m))}
 function estC(c){return c.short?shortPlan(c.w).min:estimate(c.w)}
-function capOf(c){return c.short?SHORT:S.cap}
+function capOf(c){return c.short?Math.max(SHORT,Math.ceil(shortPlan(c.w).min/5)*5):S.cap}
 function opts(w,i){return blk().plan[w][i]}
 function name(i){const c=cur();return opts(c.w,i)[c.alt[i]||0]}
 
@@ -730,7 +730,7 @@ function renderBi(c){const P=pairs(c),x=T[c.w].s,el=$('biNote'),ks=Object.keys(P
  el.innerHTML=`<div class="banner birow">${on?`<p><b>Bi-set ligado.</b> Pares: ${ks.map(i=>esc(name(i))+' + '+esc(name(P[i]))).join('; ')}. Descanso só depois do par.</p>`:`<div class="bitx"><p><b>Bi-set</b>${sv?' · economiza cerca de '+sv+' min':''}</p><details class="leadx"><summary>Como funciona</summary><p class="note">Junta ${ks.length} pares de músculos diferentes e descansa só depois do par.</p></details></div>`}<button type="button" class="bibtn" id="biBtn">${on?'Desligar':'Ligar'}</button></div>`}
 function renderEx(){const c=cur(),x=T[c.w],out=[];
  if(c.short){const sp=shortPlan(c.w),cut=x.s.map((e,i)=>i).filter(i=>!sw(c,i)).map(i=>name(i));
-  $('shortNote').innerHTML=`<div class="banner shortn"><p><b>Treino curto, cerca de ${sp.min} min.</b> Os exercícios principais ficam, com uma série a menos${x.c?', e o cardio fica em '+x.c[0]+' min':''}.${cut.length?' Fora hoje: '+cut.map(esc).join(', ')+'.':''}</p></div>`}else $('shortNote').innerHTML='';
+  $('shortNote').innerHTML=`<div class="banner shortn"><p><b>Sem tempo: 3 séries em cada exercício, cerca de ${sp.min} min.</b> Se der, a 4ª série ainda conta${x.c?'. O cardio fica em '+x.c[0]+' min':''}.${cut.length?' Fora hoje: '+cut.map(esc).join(', ')+'.':''}</p></div>`}else $('shortNote').innerHTML='';
  const nx=nextUp(),ci=nx?nx.i:-1;
  renderRep(c);renderBi(c);const O=ord(c),more=ci>=0&&O.some(k=>k!==ci&&pend(c,k));
  $('exList').innerHTML=O.map(i=>{const e0=x.s[i],n=sw(c,i);if(!n)return'';const e=[n,e0[1],e0[2],e0[3]];const a=c.alt[i]||0,nm=name(i),st=c.sets[i]||[],done=st.filter(Boolean).length>=e[0];const o=opts(c.w,i);
@@ -745,7 +745,7 @@ function cardioTarget(){const c=cur(),x=T[c.w];if(!x.c)return 0;const hi=c.short
  const elMin=(Date.now()-c.start)/6e4,ce=cardioEl()/60;const left=x.s.reduce((a,e,i)=>a+(sw(c,i)-(c.sets[i]||[]).filter(Boolean).length)*(40+e[2]),0)/60;
  return Math.min(hi,Math.max(x.c[0],Math.floor(capOf(c)-elMin-left+ce)))}
 function renderCardio(){const c=cur(),x=T[c.w],on=!!c.cStart,box=$('cardio');box.hidden=!x.c;if(!x.c){box.innerHTML='';return}
- box.innerHTML=`<h3>${c.cardio==='escada'?'Escada':'Esteira'} · ${c.short?x.c[0]+' min no treino curto':x.c[0]+'–'+x.c[1]+' min'}</h3>
+ box.innerHTML=`<h3>${c.cardio==='escada'?'Escada':'Esteira'} · ${c.short?x.c[0]+' min no treino de 3 séries':x.c[0]+'–'+x.c[1]+' min'}</h3>
  <div class="seg" role="group" aria-label="Aparelho de cardio"><button data-act="cm" data-v="escada" aria-pressed="${c.cardio==='escada'}">Escada</button><button data-act="cm" data-v="esteira" aria-pressed="${c.cardio==='esteira'}">Esteira</button></div>
  <div class="clock"><div class="big" id="cClock">00:00</div><div><div class="bar" id="cBar"><i></i></div><div class="meta" id="cMeta"></div></div></div>
  <div class="btns"><button class="primary" data-act="cgo">${on?'Pausar':(c.cAcc?'Continuar':'Começar cardio')}</button><button class="ghost" data-act="cdone">${c.cDone?'Cardio feito ✓':'Marcar como feito'}</button></div><p class="meta"><a class="vid" href="${esc(yt(c.cardio==='escada'?'escada ergométrica simulador de escada':'esteira caminhada inclinada'))}" target="_blank" rel="noopener">▶ Vídeo de como fazer na ${c.cardio}</a></p>`;tick()}
@@ -801,7 +801,7 @@ $('modeSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const
  if(on){c.short=1;touch();renderAll();return}
  const x=T[c.w];let ne=0,ns=0;x.s.forEach((e0,i)=>{const n=sw(c,i);if(!n)ne++;ns+=e0[0]-n});
  const back=(ne?'Voltam '+ne+' exercício'+(ne>1?'s':'')+' e o':'O')+' treino ganha '+ns+' série'+(ns>1?'s':'')+'.',cm=x.c&&x.c[1]>x.c[0]?' O cardio volta para '+x.c[0]+' a '+x.c[1]+' min.':'';
- ask('Voltar ao treino completo?',(ns?back:'O treino volta ao tamanho normal.')+cm+(c.start?' O que você já marcou continua salvo, e o limite volta para '+S.cap+' min.':''),()=>{delete c.short;touch();renderAll()},b,'Voltar ao completo',true)};
+ ask('Voltar para 4 séries?',(ns?back:'O treino volta ao tamanho normal.')+cm+(c.start?' O que você já marcou continua salvo, e o limite volta para '+S.cap+' min.':''),()=>{delete c.short;touch();renderAll()},b,'Voltar para 4 séries',true)};
 $('whBtn').onclick=()=>{$('whNote').hidden=true;location.href='gympass://';setTimeout(()=>{if(!document.hidden)$('whNote').hidden=false},2500)};
 $('startBtn').onclick=()=>{unlock();const c=cur();c.start=Date.now();c.date=ymd(new Date());keepAwake(true);touch();renderAll()};
 $('finishBtn').onclick=()=>{const c=cur();if(c.cStart){c.cAcc+=(Date.now()-c.cStart)/1000;c.cStart=0}
@@ -813,7 +813,7 @@ $('hist').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const 
  ask('Apagar o treino '+h.w+' de '+br(h.date)+'?','Tem certeza? O treino '+h.w+' sai do histórico e deixa de contar como feito nesta semana.',()=>{const k=S.hist.indexOf(h);if(k>=0)S.hist.splice(k,1);touch();renderAll()},b)};
 function showSum(h,tot,prs,hits){let vol=0;for(const n in h.ex||{})for(const [kg,r] of h.ex[n][3]||[])if(kg!=null&&r)vol+=kg*r;
  const m=Math.max(1,Math.round(h.min)),nw=S.cur.w,day=Object.entries(S.sched).filter(([d,v])=>v[0]===nw).map(([d,v])=>DN[d]+' às '+v[1])[0];
- $('sumK').textContent=h.short?'Treino curto concluído':'Treino concluído';$('sumT').textContent='Treino '+h.w+' · '+T[h.w].n.split(' (')[0];
+ $('sumK').textContent=h.short?'Treino de 3 séries concluído':'Treino concluído';$('sumT').textContent='Treino '+h.w+' · '+T[h.w].n.split(' (')[0];
  $('sumG').innerHTML=`<div><span>Tempo</span><b>${m} <small>min</small></b></div><div><span>Séries</span><b>${h.sets} <small>de ${tot}</small></b></div><div><span>Volume</span><b>${vol?Math.round(vol).toLocaleString('pt-BR'):'–'} <small>${vol?'kg':''}</small></b></div><div><span>Cardio</span><b>${h.cardio?(h.cmin||h.cDone?h.cmin+' <small>min'+(h.cDone?'':', incompleto')+'</small>':'– <small>não feito</small>'):'– <small>sem cardio</small>'}</b></div>`;
  const it=prs.map(t=>`<li><i>Recorde</i><span>${esc(t)}</span></li>`).concat(hits.map(t=>`<li><i>Meta</i><span>${esc(t)} batida</span></li>`));
  $('sumL').innerHTML=it.join('');$('sumL').hidden=!it.length;
@@ -826,7 +826,7 @@ function openDay(k){const H=S.hist.filter(h=>h.date===k);if(!H.length)return;con
  $('dxB').innerHTML=H.map(h=>{const nm=T[h.w]?T[h.w].n.split(' (')[0]:'';let vol=0;for(const n in h.ex||{})for(const [kg,r] of h.ex[n][3]||[])if(kg!=null&&r)vol+=kg*r;
   const hr=h.st?hm(h.st)+' às '+hm(h.st+(h.min||0)*6e4):'–',du=h.pre?'–':dur((h.min||0)*6e4);
   const ex=Object.keys(h.ex||{}).map(n=>{const x=h.ex[n],ss=(x[3]||[]).map(t=>(t[0]==null?'–':kgT(t[0])+' kg')+' × '+(t[1]??'–')).join(', ');return`<li><b>${esc(n)}</b><span>${x[1]} de ${x[2]} série${x[2]===1?'':'s'}${ss?' · '+esc(ss):x[0]!=null?' · '+kgT(x[0])+' kg':''}</span></li>`}).join('');
-  return`<div class="dxw"><h4>Treino ${esc(h.w)}${nm?' · '+esc(nm):''}${h.short?' (curto)':''}${h.del?' · descarga':''}</h4>${h.pre?'<p class="note">Registrado sem cronômetro, sem detalhes.</p>':`<div class="sumg"><div><span>Horário</span><b style="font-size:18px">${hr}</b></div><div><span>Duração</span><b>${du}</b></div><div><span>Séries</span><b>${h.sets??'–'}</b></div><div><span>Volume</span><b>${vol?Math.round(vol).toLocaleString('pt-BR'):'–'} <small>${vol?'kg':''}</small></b></div><div><span>Cardio</span><b>${h.cardio?(h.cmin||0)+' <small>min · '+(h.cardio==='escada'?'escada':'esteira')+(h.cDone?'':', incompleto')+'</small>':'– <small>sem cardio</small>'}</b></div></div>${ex?'<ul class="dxe">'+ex+'</ul>':''}`}</div>`}).join('');
+  return`<div class="dxw"><h4>Treino ${esc(h.w)}${nm?' · '+esc(nm):''}${h.short?' (3 séries)':''}${h.del?' · descarga':''}</h4>${h.pre?'<p class="note">Registrado sem cronômetro, sem detalhes.</p>':`<div class="sumg"><div><span>Horário</span><b style="font-size:18px">${hr}</b></div><div><span>Duração</span><b>${du}</b></div><div><span>Séries</span><b>${h.sets??'–'}</b></div><div><span>Volume</span><b>${vol?Math.round(vol).toLocaleString('pt-BR'):'–'} <small>${vol?'kg':''}</small></b></div><div><span>Cardio</span><b>${h.cardio?(h.cmin||0)+' <small>min · '+(h.cardio==='escada'?'escada':'esteira')+(h.cDone?'':', incompleto')+'</small>':'– <small>sem cardio</small>'}</b></div></div>${ex?'<ul class="dxe">'+ex+'</ul>':''}`}</div>`}).join('');
  dxBack=document.activeElement;$('dayx').hidden=false;$('dxOk').focus()}
 let dxBack=null;function dxClose(){$('dayx').hidden=true;if(dxBack&&dxBack.isConnected&&dxBack.focus)dxBack.focus();dxBack=null}
 $('dxOk').onclick=dxClose;$('dayx').onclick=e=>{if(e.target===$('dayx'))dxClose()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dayx').hidden)dxClose()});
@@ -842,7 +842,7 @@ function wrapTx(g,t,maxW){if(g.measureText(t).width<=maxW)return t;while(t.lengt
 function drawSum(d){const W=1080,Hh=1350,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const g=cv.getContext('2d');if(!g)return null;const F='Inter,system-ui,-apple-system,sans-serif',h=d.h;
  const bg=g.createLinearGradient(0,0,0,Hh);bg.addColorStop(0,'#2c3a16');bg.addColorStop(1,'#11160a');g.fillStyle=bg;g.fillRect(0,0,W,Hh);
  g.fillStyle='rgba(169,187,110,.16)';g.beginPath();g.arc(W-60,120,300,0,Math.PI*2);g.fill();
- const X=80;let y=150;g.fillStyle='#a9bb6e';g.font='700 34px '+F;g.fillText((h.short?'TREINO CURTO CONCLUÍDO':'TREINO CONCLUÍDO'),X,y);
+ const X=80;let y=150;g.fillStyle='#a9bb6e';g.font='700 34px '+F;g.fillText((h.short?'TREINO DE 3 SÉRIES CONCLUÍDO':'TREINO CONCLUÍDO'),X,y);
  y+=86;g.fillStyle='#ffffff';g.font='800 84px '+F;g.fillText('Treino '+h.w,X,y);
  y+=60;g.font='500 40px '+F;g.fillStyle='rgba(255,255,255,.82)';g.fillText(wrapTx(g,T[h.w].n.split(' (')[0],W-2*X),X,y);
  y+=50;g.font='500 32px '+F;g.fillStyle='rgba(255,255,255,.6)';const dt=parse(h.date);g.fillText(DN[dt.getDay()]+', '+br(h.date),X,y);
