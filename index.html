@@ -265,6 +265,10 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
 .incpop{position:fixed;z-index:47;display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:22px;background:var(--glass2);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--gline);box-shadow:0 12px 32px rgba(0,0,0,.28);animation:pop .16s ease-out;transform-origin:bottom center}.incpop[hidden]{display:none}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
 .incpop button{min-width:62px;min-height:40px;padding:0 12px;border-radius:16px;font:700 16px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}.incpop{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}.incpop button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#14170c)}html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}html.lock #sc{overflow:hidden;touch-action:none}.incpop button.hov{background:var(--accbg);color:var(--ink);transform:scale(1.08);transition:transform .08s}.incpop button.hov[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#14170c)}
 .primary.sm{min-height:40px;padding:0 18px}.repn{display:flex;align-items:center;gap:12px;justify-content:space-between}.repn p{margin:0}.repn button{flex:none}
+.bkn p{margin:0 0 10px}
+.bkn .bkb{display:flex;gap:10px}
+.bkn .bkb button{margin:0}
+.ghost.sm{min-height:40px;padding:0 18px}
 .toast{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:46;display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto;padding:10px 10px 10px 16px;border-radius:18px;background:light-dark(rgba(22,24,27,.92),rgba(44,46,51,.96));color:#f2f2ef;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:rin .2s ease}.toast[hidden]{display:none}.toast span{flex:1}.toast button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:700 15px Inter,system-ui,sans-serif}
 #rSnd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}#rSnd[aria-pressed=false]{color:var(--mute)}
 .rest.end .rfull{animation:flash .5s ease 2}@keyframes flash{50%{background:light-dark(rgba(214,236,214,.95),rgba(24,52,32,.95))}}
@@ -312,6 +316,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
   <section id="v-treino">
     <div class="chips" id="chips" aria-label="Escolher treino"></div>
     <div id="newBlock"></div>
+    <div id="bkNote"></div>
     <div class="hero">
       <div class="htop"><h2 id="wTitle">Treino C</h2><div class="seg mode" id="modeSeg" role="group" aria-label="Duração do treino"><button type="button" data-m="full" aria-pressed="true">Completo</button><button type="button" data-m="short" aria-pressed="false" aria-label="Curto, cerca de 40 minutos">Curto</button></div></div>
       <div class="sub" id="wSub"></div>
@@ -388,7 +393,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <h2>Histórico</h2>
     <table class="stack"><thead><tr><th>Data</th><th>Treino</th><th>Tempo</th><th>Cardio</th><th><span class="sr">Apagar</span></th></tr></thead><tbody id="hist"></tbody></table>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
-    <p class="note">Versão do app: 16/12, 16h10.</p>
+    <p class="note">Versão do app: 16/12, 16h30.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -662,9 +667,9 @@ function renderCardio(){const c=cur(),x=T[c.w],on=!!c.cStart,box=$('cardio');box
 function renderBadge(){const c=cycle();$('blockBadge').textContent='Bloco '+c.n+' · semana '+c.week+' de 8'}
 function renderNewBlock(){const c=cycle(),el=$('newBlock');
  if(S.seen<S.blocks.length&&!cur().start)el.innerHTML=`<div class="banner"><b>Treino novo:</b> o bloco ${c.n} começou em ${br(blk().start)}. Os exercícios mudaram; descanso, séries e cardio continuam iguais.${blk().kg0&&Object.keys(blk().kg0).length?' Já deixei a carga de partida nos exercícios que você fez em blocos anteriores.':''}<button class="ghost" data-act="seen">Entendi</button></div>`;
- else if(isDeload())el.innerHTML=`<div class="banner"><b>Semana de descarga.</b> É a última semana do bloco: faça as mesmas séries e repetições com cerca de 60% da carga, para o corpo recuperar antes do treino novo. Faltam ${c.left} dia${c.left>1?'s':''} para trocar.<button class="ghost" data-act="nodel">Treinar normal esta semana</button></div>`;
- else if(c.over)el.innerHTML=`<div class="banner"><b>Já são 8 semanas neste treino.</b> Hora de trocar. O relatório do bloco está na aba Ciclo.<button class="ghost" data-act="goupd">Atualizar treino</button></div>`;
- else if(c.left<=7)el.innerHTML=`<div class="banner">Faltam ${c.left} dia${c.left>1?'s':''} para trocar o treino.</div>`;else el.innerHTML=''}
+ else if(isDeload())el.innerHTML=`<div class="banner"><b>Semana de descarga.</b> É a última semana do bloco: faça as mesmas séries e repetições com cerca de 60% da carga, para o corpo recuperar antes do treino novo. Falta${c.left>1?'m':''} ${c.left} dia${c.left>1?'s':''} para trocar. Peça o treino novo no chat do Claude; quando ficar pronto, ele aparece na aba Ciclo.<button class="ghost" data-act="nodel">Treinar normal esta semana</button></div>`;
+ else if(c.over)el.innerHTML=`<div class="banner"><b>Já são 8 semanas neste treino.</b> Hora de trocar. Peça o treino novo no chat do Claude; quando ficar pronto, ele aparece na aba Ciclo. O relatório do bloco também está lá.<button class="ghost" data-act="goupd">Atualizar treino</button></div>`;
+ else if(c.left<=7)el.innerHTML=`<div class="banner"><b>Última semana do bloco.</b> Falta${c.left>1?'m':''} ${c.left} dia${c.left>1?'s':''} para trocar o treino.${' Peça o treino novo no chat do Claude; quando ficar pronto, ele aparece na aba Ciclo.'}</div>`;else el.innerHTML=''}
 function dur(ms){const m=Math.round(ms/6e4);return m<60?m+' min':Math.floor(m/60)+'h'+pad(m%60)}
 function hm(ms){const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())}
 function realDay(date){let b=null;for(const h of S.hist)if(h.date===date&&h.st&&KEYS.includes(h.w)&&(!b||h.st>b.st))b={w:h.w,st:h.st,en:h.st+(h.min||0)*6e4};const c=S.cur;if(c&&c.start&&c.date===date&&KEYS.includes(c.w)&&(!b||c.start>=b.st))b={w:c.w,st:c.start,live:1};return b}
@@ -683,7 +688,7 @@ function renderDraft(){const p=$('prev');if(!draft){p.hidden=true;p.innerHTML=''
  const k0=startLoads(draft.plan),nk=Object.keys(k0).length;
  p.innerHTML=`<h3>Treino novo proposto</h3>${draft.nota?`<p class="note">${esc(draft.nota)}</p>`:''}<details class="leadx"><summary>Como funciona</summary><p class="note">${nk?'Onde você já fez o exercício, a carga de partida vem do seu melhor resultado, ajustada para as repetições e com 10% de folga. O app preenche esses kg quando você usar o treino.':'Nenhum destes exercícios aparece no seu histórico ainda, então anote o kg na primeira vez.'}</p></details>`+KEYS.map(k=>`<h4>Treino ${k} · ${T[k].n}</h4><ol>${draft.plan[k].map((o,i)=>`<li>${esc(o[0])}${k0[o[0]]!=null?` <em class="sk">começa com ${kgT(k0[o[0]])} kg</em>`:''} <span>${T[k].s[i][0]}×${esc(T[k].s[i][1])} · B: ${esc(o[1])} · C: ${esc(o[2])}</span></li>`).join('')}</ol>`).join('')+
  `<div class="btns"><button class="primary" data-act="apply">Usar este treino a partir de hoje</button><button class="ghost" data-act="drop">Descartar</button></div>`}
-function renderAll(){fixAB();renderChips();renderHero();renderNewBlock();renderEx();renderCardio();renderBadge();if(tab==='semana')renderWeek();if(tab==='ciclo')renderCycle();if(tab==='peso')renderPeso();if(tab==='prog')renderProg();tick()}
+function renderAll(){fixAB();renderChips();renderHero();renderNewBlock();renderBkNote();renderEx();renderCardio();renderBadge();if(tab==='semana')renderWeek();if(tab==='ciclo')renderCycle();if(tab==='peso')renderPeso();if(tab==='prog')renderProg();tick()}
 
 function ring(id,f){$(id).style.width=(100*Math.max(0,Math.min(1,f||0)))+'%'}
 function tick(){const c=cur(),el=c.start?(Date.now()-c.start)/1000:0,cp=capOf(c),cap=cp*60;
@@ -875,7 +880,12 @@ function buildCsv(){const L=[['Data','Treino','Exercício','Série','Kg','Repeti
  L.push([]);L.push(['Data','Medida','cm']);for(const [k,a] of Object.entries(S.med||{}))for(const e of a)L.push([br(e.date),MED[k]||k,num(e.cm)]);
  L.push([]);L.push(['Exercício','Nota']);for(const [k,v] of Object.entries(S.notes||{}))L.push([k,v]);
  return L.map(r=>r.map(csvCell).join(';')).join('\n')}
-$('expBtn').onclick=async()=>{const t=buildCsv(),fb=()=>{$('expTx').value=t;$('expBox').hidden=false};let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(e){dl=null}if(!dl){fb();return}try{await dl.save({filename:'treino-abcde-'+ymd(new Date())+'.csv',data:'\ufeff'+t});$('expBox').hidden=true}catch(e){if(!e||e.code!=='declined')fb()}};
+async function saveFile(fn,data,mime){let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(e){dl=null}
+ if(dl){try{await dl.save({filename:fn,data});return'ok'}catch(e){return e&&e.code==='declined'?'no':'fail'}}
+ for(const m of [mime,'text/plain']){try{const f=new File([data],fn,{type:m});if(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return'ok'}catch(e){return e&&e.name==='AbortError'?'no':'fail'}}}catch(e){}}
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent))return'fail';
+ try{const u=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e4);return'ok'}catch(e){return'fail'}}
+$('expBtn').onclick=async()=>{const t=buildCsv(),r=await saveFile('treino-abcde-'+ymd(new Date())+'.csv','\ufeff'+t,'text/csv');if(r==='fail'){$('expTx').value=t;$('expBox').hidden=false}else if(r==='ok')$('expBox').hidden=true};
 $('expTx').onfocus=e=>e.target.select();
 // Semana de descarga
 function isDeload(){const c=cycle();return c.week===8&&!c.over&&!(S.noDel||{})[blk().start]}
@@ -954,8 +964,17 @@ function renderReport(){const L=S.blocks.length,i=repSel==null||repSel>=L?L-1:re
 $('rep').addEventListener('change',e=>{if(e.target.id==='repSel'){repSel=+e.target.value;renderReport();$('repSel').focus()}});
 // Backup e restauração
 function bkInfo(){const l=S.lastBk,real=S.hist.filter(h=>!h.pre).length;$('bkInfo').textContent=l?'Último backup: '+br(l)+'.'+((parse(ymd(new Date()))-parse(l))/864e5>30?' Já faz mais de um mês, vale fazer outro.':''):(real?'Você ainda não fez nenhum backup.':'Faça o primeiro backup depois de alguns treinos.')}
-$('bkBtn').onclick=async()=>{const t=JSON.stringify({app:'treinoABCDE',v:2,saved:ymd(new Date()),data:S}),fb=()=>{$('bkTx').value=t;$('bkBox').hidden=false};let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(e){dl=null}
- if(!dl){fb();return}try{await dl.save({filename:'treino-abcde-backup-'+ymd(new Date())+'.json',data:t});S.lastBk=ymd(new Date());touch();bkInfo();$('bkBox').hidden=true}catch(e){if(!e||e.code!=='declined')fb()}};
+function bkDone(){S.lastBk=ymd(new Date());delete S.bkSnz;touch();bkInfo();renderBkNote()}
+async function doBackup(fromNote){const t=JSON.stringify({app:'treinoABCDE',v:2,saved:ymd(new Date()),data:S}),r=await saveFile('treino-abcde-backup-'+ymd(new Date())+'.json',t,'application/json');
+ if(r==='ok'){bkDone();$('bkBox').hidden=true;if(fromNote)toast('Backup feito.')}
+ else if(r==='fail'){$('bkTx').value=t;$('bkBox').hidden=false;if(fromNote){setTab('prog');setTimeout(()=>$('bkBox').scrollIntoView({behavior:'smooth',block:'center'}),50)}}}
+$('bkBtn').onclick=()=>doBackup(0);
+$('bkTx').addEventListener('copy',()=>bkDone());
+function bkDue(){if(cur().start)return'';const td=ymd(new Date()),real=S.hist.filter(h=>!h.pre).length;if(S.bkSnz&&S.bkSnz>td)return'';
+ if(!S.lastBk)return real>=2?'Você ainda não fez nenhum backup. Suas cargas ficam só neste iPhone.':'';
+ const d=Math.round((parse(td)-parse(S.lastBk))/864e5);return d>=7?'Último backup há '+d+' dias. Suas cargas ficam só neste iPhone.':''}
+function renderBkNote(){const el=$('bkNote');if(!el)return;const m=bkDue();el.innerHTML=m?`<div class="banner bkn"><p><b>Hora do backup.</b> ${m}</p><div class="bkb"><button class="primary sm" type="button" data-act="bkgo">Fazer backup</button><button class="ghost sm" type="button" data-act="bklater">Depois</button></div></div>`:''}
+$('bkNote').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='bkgo')doBackup(1);if(b.dataset.act==='bklater'){const d=new Date();d.setDate(d.getDate()+3);S.bkSnz=ymd(d);touch();renderBkNote()}};
 $('bkTx').onfocus=e=>e.target.select();
 $('rsBtn').onclick=()=>{const b=$('rsBox');b.hidden=!b.hidden;$('rsBtn').setAttribute('aria-expanded',String(!b.hidden))};
 const rsMsg=t=>{$('rsMsg').textContent=t};
@@ -1093,7 +1112,7 @@ $('prev').onclick=e=>{const b=e.target.closest('[data-act]');if(!b||!draft)retur
 
 addEventListener('pagehide',()=>{if(pending){clearTimeout(queueSync.h);push()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pending){clearTimeout(queueSync.h);push()}if(document.visibilityState==='visible'){if(cur().start)keepAwake(true);tick()}});
-renderAll();sndUI();if(cur().start)keepAwake(true);checkPlan();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkPlan()});
+renderAll();sndUI();if(cur().start)keepAwake(true);checkPlan();try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkPlan()});
 
 (async()=>{try{const cl=window.claude;if(!cl)return;
  cl.use('sample').then(s=>{if(s){sample=s;$('askBtn').hidden=false}}).catch(()=>{});
