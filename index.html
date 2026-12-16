@@ -125,6 +125,8 @@ header.top{border-bottom:1px solid var(--line);padding:calc(18px + env(safe-area
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .primary{background:var(--acc);color:light-dark(#fff,#14170c);font-weight:600;padding:0 22px;border-radius:999px;min-height:48px}
 .ghost{border:1px solid var(--line);padding:0 18px;border-radius:999px;font-weight:500}
+.wh{display:inline-flex;align-items:center;gap:6px;border-color:var(--acc);color:var(--acc);background:var(--accbg);font-weight:600}
+.whn{margin:10px 0 0;font-size:13px;color:var(--mute)}.whn a{color:var(--acc);font-weight:600}
 .ex{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
 .thumb{width:64px;height:88px;border-radius:14px;background:var(--panel);padding:4px;display:block}
 .thumb svg{width:100%;height:100%;display:block}
@@ -350,7 +352,9 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
         <button class="primary" id="startBtn">Iniciar treino</button>
         <button class="ghost" id="finishBtn" hidden>Finalizar treino</button>
         <button class="ghost" id="resetBtn" hidden>Zerar</button>
+        <button class="ghost wh" id="whBtn" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Check-in Wellhub</button>
       </div>
+      <p class="whn" id="whNote" hidden>Não abriu? <a href="https://apps.apple.com/br/app/wellhub-gympass/id703761434">Abrir o Wellhub na App Store</a></p>
     </div>
     <div id="shortNote"></div>
     <div id="repNote"></div>
@@ -415,7 +419,7 @@ html,body{height:100%}body{overflow:hidden}#sc{position:fixed;inset:0;overflow-x
     <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Prévia do ícone nesta cor. O ícone da Tela de Início fica com a cor de quando o app foi adicionado. Para trocar: faça o backup na aba Progresso, remova o app da Tela de Início, adicione de novo pelo Safari e restaure o backup.</p></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
     <p class="note">Treino ABCDE · por João Henrique</p>
-    <p class="note">Versão do app: 16/12, 17h15.</p>
+    <p class="note">Versão do app: 16/12, 21h.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -740,6 +744,7 @@ $('modeSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const
  const x=T[c.w];let ne=0,ns=0;x.s.forEach((e0,i)=>{const n=sw(c,i);if(!n)ne++;ns+=e0[0]-n});
  const back=(ne?'Voltam '+ne+' exercício'+(ne>1?'s':'')+' e o':'O')+' treino ganha '+ns+' série'+(ns>1?'s':'')+'.',cm=x.c&&x.c[1]>x.c[0]?' O cardio volta para '+x.c[0]+' a '+x.c[1]+' min.':'';
  ask('Voltar ao treino completo?',(ns?back:'O treino volta ao tamanho normal.')+cm+(c.start?' O que você já marcou continua salvo, e o limite volta para '+S.cap+' min.':''),()=>{delete c.short;touch();renderAll()},b,'Voltar ao completo',true)};
+$('whBtn').onclick=()=>{$('whNote').hidden=true;location.href='gympass://';setTimeout(()=>{if(!document.hidden)$('whNote').hidden=false},2500)};
 $('startBtn').onclick=()=>{unlock();const c=cur();c.start=Date.now();c.date=ymd(new Date());keepAwake(true);touch();renderAll()};
 $('finishBtn').onclick=()=>{const c=cur();if(c.cStart){c.cAcc+=(Date.now()-c.cStart)/1000;c.cStart=0}
  const nd=T[c.w].s.reduce((a,e,i)=>a+(c.sets[i]||[]).filter(Boolean).length,0);

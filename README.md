@@ -29,6 +29,7 @@ Dá para editar pelo próprio site do GitHub: abra o arquivo, toque no lápis (*
 | Ícones | pasta `icons/` (um por cor, nos tamanhos 180, 192 e 512) |
 | Crédito "por João Henrique" | `index.html`, procure `por João Henrique` (aparece 2 vezes) |
 | Linha "Versão do app" (fim da aba Ciclo) | `index.html`, procure `Versão do app` |
+| Botão "Check-in Wellhub" (aba Treino) | `index.html`, procure `whBtn` (abre o app pelo link `gympass://`; pode apagar o botão se não usar) |
 | Nome do app na Tela de Início | `manifest.json` e a tag `<title>` no `index.html` |
 
 ### Formato dos exercícios
