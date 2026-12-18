@@ -371,14 +371,14 @@ header.top{background:rgba(10,11,13,.45);-webkit-backdrop-filter:blur(26px) satu
 /* movimento suave */
 :root{--spring:cubic-bezier(.34,1.36,.5,1);--ease:cubic-bezier(.2,.8,.2,1)}
 .tabbar{position:fixed}
-.tabind{position:absolute;left:0;top:6px;height:54px;width:54px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 var(--ghi),0 0 22px var(--blob2);transition:transform .42s var(--spring),width .3s var(--ease);pointer-events:none;will-change:transform}
+.tabind{position:absolute;left:0;top:6px;height:54px;width:54px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 var(--ghi),0 0 22px var(--blob2);transition:transform .24s var(--spring),width .2s var(--ease);pointer-events:none;will-change:transform}
 .tabbar button[aria-selected=true]{background:transparent;border-color:transparent;box-shadow:none}
-.tabbar button{position:relative;z-index:1;transition:color .2s,transform .3s var(--spring)}
+.tabbar button{position:relative;z-index:1;transition:transform .3s var(--spring)}
 .tabbar button.hov{background:transparent;transform:scale(1.12)}
 .tabbar button:active{transform:scale(.92)}
 .tabtip{transition:opacity .16s var(--ease),left .38s var(--spring),transform .3s var(--spring);transform:translateX(-50%) translateY(6px) scale(.9)}
 .tabtip.on{transform:translateX(-50%) translateY(0) scale(1)}
-.vin{animation:vin .2s var(--ease) both}
+.vin{animation:none}
 @keyframes vin{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
 .primary,.ghost,.chip,.set,.lg,.del,.seg button,.fold summary,.reff button,.rctl button,.kgs button{transition:transform .25s var(--spring),background-color .2s,box-shadow .2s,color .2s,border-color .2s}
 .primary:active,.ghost:active,.chip:active,.set:active,.lg:active,.del:active,.seg button:active,.fold summary:active,.reff button:active,.rctl button:active{transform:scale(.95)}
@@ -481,7 +481,7 @@ button:active,.chip:active,.set:active,summary:active{box-shadow:0 0 18px color-
     <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Prévia do ícone nesta cor. O ícone da Tela de Início fica com a cor de quando o app foi adicionado. Para trocar: faça o backup na aba Progresso, remova o app da Tela de Início, adicione de novo pelo Safari e restaure o backup.</p></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
     <p class="note">Treino ABCDE · por João Henrique</p>
-    <p class="note">Versão do app: 18/12, 1h20.</p>
+    <p class="note">Versão do app: 18/12, 1h35.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -1287,9 +1287,9 @@ const place=b=>{if(!b)return;ind.style.transform='translateX('+b.offsetLeft+'px)
 const at=x=>{let best=null,d=1e9;for(const b of btns){const r=b.getBoundingClientRect(),c=r.left+r.width/2,e=Math.abs(x-c);if(e<d){d=e;best=b}}return best};
 const show=b=>{if(hov===b)return;if(hov)hov.classList.remove('hov');hov=b;b.classList.add('hov');place(b);const r=b.getBoundingClientRect();tip.textContent=b.textContent.trim();tip.style.left=(r.left+r.width/2)+'px';tip.classList.add('on')};
 const end=go=>{clearTimeout(timer);if(scrub){scrub=false;bar.classList.remove('scrub');tip.classList.remove('on');skip=Date.now();const b=hov;if(hov)hov.classList.remove('hov');hov=null;if(go&&b)b.click();place(sel())}pid=null};
-let pb=null,py0=0;bar.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;pb=b;py0=e.clientY;pid=e.pointerId;clearTimeout(timer);timer=setTimeout(()=>{scrub=true;bar.classList.add('scrub');try{bar.setPointerCapture(pid)}catch(_){}tip.style.transition='none';show(at(e.clientX));tip.offsetWidth;tip.style.transition='';if(navigator.vibrate)navigator.vibrate(8)},300)});
+let pb=null,py0=0;bar.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;pb=b;py0=e.clientY;pid=e.pointerId;if(e.pointerType!=='mouse'){skip=Date.now();if(b.getAttribute('aria-selected')!=='true')b.click()}clearTimeout(timer);timer=setTimeout(()=>{scrub=true;bar.classList.add('scrub');try{bar.setPointerCapture(pid)}catch(_){}tip.style.transition='none';show(at(e.clientX));tip.offsetWidth;tip.style.transition='';if(navigator.vibrate)navigator.vibrate(8)},300)});
 bar.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;if(scrub){e.preventDefault();show(at(e.clientX))}});
-bar.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;const wasScrub=scrub;end(true);if(!wasScrub&&e.pointerType!=='mouse'&&pb&&at(e.clientX)===pb&&Math.abs(e.clientY-py0)<30){skip=Date.now();pb.click()}pb=null});
+bar.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;const wasScrub=scrub;end(true);if(!wasScrub&&e.pointerType!=='mouse')skip=Date.now();pb=null});
 bar.addEventListener('pointercancel',()=>{pb=null;end(false)});
 bar.addEventListener('click',e=>{if(e.isTrusted&&Date.now()-skip<600){e.preventDefault();e.stopImmediatePropagation()}},true);
 bar.addEventListener('contextmenu',e=>e.preventDefault());
