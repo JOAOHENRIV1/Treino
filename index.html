@@ -407,6 +407,14 @@ button:active,.chip:active,.set:active,summary:active{box-shadow:0 0 18px color-
 .corpop i{display:block;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .cores button,.cores button:active,.cores button:focus,.cores button:focus-visible,.corpop button,.corpop button:active,.corpop button:focus,.corpop button:focus-visible,.corpop button.hl{box-shadow:none!important;background:transparent!important;outline:none!important;border-color:transparent!important}
 .cores button i,.corpop button i{transition:box-shadow .12s}
+body::before,body::after{will-change:translate,scale,opacity}
+body::before{animation:bgmv1 26s ease-in-out infinite,bgps1 7s ease-in-out infinite}
+body::after{animation:bgmv2 21s ease-in-out infinite,bgps2 9s ease-in-out infinite}
+@keyframes bgmv1{0%,100%{translate:0 0;rotate:0deg}25%{translate:7vmin -5vmin;rotate:8deg}50%{translate:-4vmin 6vmin;rotate:-6deg}75%{translate:-7vmin -3vmin;rotate:4deg}}
+@keyframes bgps1{0%,100%{scale:1;opacity:.72}50%{scale:1.07;opacity:.86}}
+@keyframes bgmv2{0%,100%{translate:0 0}33%{translate:12vmin -7vmin}66%{translate:5vmin -14vmin}}
+@keyframes bgps2{0%,100%{scale:1;opacity:.85}50%{scale:1.12;opacity:1}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 .chip.done:not([aria-pressed=true])::after{background:var(--acc)}:root[data-g] .chip.done:not([aria-pressed=true])::after{background:var(--accg)}
 .cores button:active i,.corpop button:active i,.corpop button.hl i{box-shadow:0 0 0 2.5px var(--acc),0 0 16px color-mix(in srgb,var(--acc) 45%,transparent),inset 0 0 0 1px rgba(0,0,0,.12)!important}
 .cores button[aria-pressed=true]:active i{box-shadow:0 0 0 2.5px var(--acc),0 0 16px color-mix(in srgb,var(--acc) 45%,transparent),inset 0 0 0 3px var(--bg)!important}
@@ -504,7 +512,7 @@ button:active,.chip:active,.set:active,summary:active{box-shadow:0 0 18px color-
     <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Prévia do ícone nesta cor. O ícone da Tela de Início fica com a cor de quando o app foi adicionado. Para trocar: faça o backup na aba Progresso, remova o app da Tela de Início, adicione de novo pelo Safari e restaure o backup.</p></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
     <p class="note">Treino ABCDE · por João Henrique</p>
-    <p class="note">Versão do app: 18/12, 3h45.</p>
+    <p class="note">Versão do app: 18/12, 4h00.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
