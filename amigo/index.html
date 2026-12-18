@@ -512,7 +512,7 @@ body::after{animation:bgmv2 21s ease-in-out infinite,bgps2 9s ease-in-out infini
     <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Prévia do ícone nesta cor. O ícone da Tela de Início fica com a cor de quando o app foi adicionado. Para trocar: faça o backup na aba Progresso, remova o app da Tela de Início, adicione de novo pelo Safari e restaure o backup.</p></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
     <p class="note">Treino ABCDE · por João Henrique</p>
-    <p class="note">Versão do app: 18/12, 4h00.</p>
+    <p class="note">Versão do app: 18/12, 4h10.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -537,7 +537,7 @@ body::after{animation:bgmv2 21s ease-in-out infinite,bgps2 9s ease-in-out infini
 </main>
 </div>
 
-<nav class="tabbar" role="tablist" aria-label="Seções do app"><button role="tab" id="t-treino" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Treino</span></button><button role="tab" id="t-semana" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Semana</span></button><button role="tab" id="t-prog" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6 15.5l4-4.5 3.5 3 5-6.5"/></svg><span>Progresso</span></button><button role="tab" id="t-ciclo" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 11A7.5 7.5 0 0 0 6.2 7.2L4.5 9M4.5 5v4h4M4.5 13a7.5 7.5 0 0 0 13.3 3.8l1.7-1.8M19.5 19v-4h-4"/></svg><span>Ciclo</span></button><button role="tab" id="t-peso" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M5 9.5h14M12 9.5v5M9 21l3-6.5 3 6.5"/></svg><span>Corpo</span></button></nav>
+<nav class="tabbar" role="tablist" aria-label="Seções do app"><button role="tab" id="t-treino" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Treino</span></button><button role="tab" id="t-semana" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Semana</span></button><button role="tab" id="t-prog" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path class="ln" pathLength="1" d="M6 15.5l4-4.5 3.5 3 5-6.5"/></svg><span>Progresso</span></button><button role="tab" id="t-ciclo" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 11A7.5 7.5 0 0 0 6.2 7.2L4.5 9M4.5 5v4h4M4.5 13a7.5 7.5 0 0 0 13.3 3.8l1.7-1.8M19.5 19v-4h-4"/></svg><span>Ciclo</span></button><button role="tab" id="t-peso" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M5 9.5h14M12 9.5v5M9 21l3-6.5 3 6.5"/></svg><span>Corpo</span></button></nav>
 <div class="rest" id="rest">
   <div class="rfull" role="dialog" aria-modal="false" aria-labelledby="rLab">
     <p class="rkick" id="rLab">Descanso</p>
@@ -854,7 +854,9 @@ function tick(){const c=cur(),el=c.start?(Date.now()-c.start)/1000:0,cp=capOf(c)
 setInterval(tick,500);
 
 function setTab(t){tab=t;for(const k of ['treino','semana','prog','ciclo','peso']){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}if(t==='semana')renderWeek();if(t==='ciclo')renderCycle();if(t==='peso')renderPeso();if(t==='prog')renderProg();$('sc').scrollTop=0;const r=$('rest');if(r.classList.contains('show'))r.classList.add('min')}
-for(const k of ['treino','semana','prog','ciclo','peso'])$('t-'+k).onclick=()=>setTab(k);
+const ICA={treino:[[{transform:'none'},{transform:'translateY(-3px) rotate(-14deg)'},{transform:'translateY(-1px) rotate(9deg)'},{transform:'none'}],460],semana:[[{transform:'none'},{transform:'scale(1.2) rotate(-7deg)'},{transform:'scale(.94) rotate(3deg)'},{transform:'none'}],420],ciclo:[[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],560],peso:[[{transform:'none'},{transform:'translateY(-5px) scale(1.08)'},{transform:'translateY(1px) scale(1.06,.92)'},{transform:'none'}],480]};
+function icoAnim(k){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=$('t-'+k),v=b&&b.querySelector('svg');if(!v||!v.animate)return;if(k==='prog'){const p=v.querySelector('.ln');if(p)p.animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:520,easing:'cubic-bezier(.3,.7,.2,1)'});v.animate([{transform:'translateY(2px)'},{transform:'translateY(-2px)'},{transform:'none'}],{duration:420,easing:'ease-out'});return}const a=ICA[k];if(a)v.animate(a[0],{duration:a[1],easing:'cubic-bezier(.3,.7,.3,1.2)'})}catch(e){}}
+for(const k of ['treino','semana','prog','ciclo','peso'])$('t-'+k).onclick=()=>{setTab(k);icoAnim(k)};
 
 $('chips').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const c=cur();if(c.w===b.dataset.w)return;openHow.clear();openMore.clear();
  if(c.start){$('wSub').textContent='Finalize ou zere o treino atual antes de trocar.';return}
