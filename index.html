@@ -122,7 +122,7 @@ header.top{border-bottom:1px solid var(--line);padding:calc(18px + env(safe-area
 .line i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
 #lnM.over{background:var(--warn)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:14px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.cskip{width:100%;margin-top:8px}#sumUndo{display:block;margin:12px auto 0}
 .primary{background:var(--acc);color:light-dark(#fff,#14170c);font-weight:600;padding:0 22px;border-radius:999px;min-height:48px}
 .ghost{border:1px solid var(--line);padding:0 18px;border-radius:999px;font-weight:500}
 .wh{display:inline-flex;align-items:center;gap:6px;border-color:var(--acc);color:var(--acc);background:var(--accbg);font-weight:600}
@@ -511,7 +511,7 @@ body::after{animation:bgps2 9s ease-in-out infinite}
     <div class="perso"><h2>Personalizar</h2><label class="field"><span>Seu nome</span><input id="nmIn" type="text" maxlength="30" autocomplete="given-name" placeholder="Seu nome"></label><span class="cores-lab">Cor do app</span><div class="cores" id="corSet" role="group" aria-label="Cor do app"></div><div class="icrow"><img class="icprev" src="icons/musgo-180.png" alt="Prévia do ícone do app" width="64" height="64"><p class="icnote">Prévia do ícone nesta cor. O ícone da Tela de Início fica com a cor de quando o app foi adicionado. Para trocar: faça o backup na aba Progresso, remova o app da Tela de Início, adicione de novo pelo Safari e restaure o backup.</p></div></div>
     <p class="note" id="syncNote">Seu progresso fica salvo neste aparelho.</p>
     <p class="note">Treino ABCDE · por João Henrique</p>
-    <p class="note">Versão do app: 18/12, 10h05.</p>
+    <p class="note">Versão do app: 28/12, 15h18.</p>
   </section>
   <section id="v-peso" hidden>
     <div class="pcard">
@@ -556,7 +556,7 @@ body::after{animation:bgps2 9s ease-in-out infinite}
 <video class="awk" id="awk" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div id="ed" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="edT"><div class="askBox"><h3 id="edT"></h3><p id="edP"></p><div class="edf"><label class="field"><span>Carga (kg)</span><input id="edKg" type="text" inputmode="decimal" autocomplete="off"></label><label class="field"><span>Repetições</span><input id="edR" type="text" inputmode="numeric" autocomplete="off"></label></div><div class="askBtns"><button id="edNo" type="button">Cancelar</button><button id="edOk" type="button">Salvar</button></div></div></div>
 <div id="dayx" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="dxT"><div class="askBox sumBox dxBox"><p class="rkick" id="dxK"></p><h3 id="dxT"></h3><div id="dxB"></div><div class="askBtns one"><button id="dxOk" type="button" class="primary">Fechar</button></div></div></div>
-<div id="sum" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="sumT"><div class="askBox sumBox"><div class="sumic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="rkick" id="sumK">Treino concluído</p><h3 id="sumT"></h3><div class="sumg" id="sumG"></div><ul class="suml" id="sumL"></ul><p class="note sumn" id="sumN"></p><div class="askBtns"><button id="sumImg" type="button">Imagem do treino</button><button id="sumOk" type="button" class="primary">Fechar</button></div></div></div>
+<div id="sum" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="sumT"><div class="askBox sumBox"><div class="sumic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="rkick" id="sumK">Treino concluído</p><h3 id="sumT"></h3><div class="sumg" id="sumG"></div><ul class="suml" id="sumL"></ul><p class="note sumn" id="sumN"></p><div class="askBtns"><button id="sumImg" type="button">Imagem do treino</button><button id="sumOk" type="button" class="primary">Fechar</button></div><button id="sumUndo" class="link" type="button" hidden>Voltar ao treino</button></div></div>
 <div id="shot" class="ask" hidden role="dialog" aria-modal="true" aria-label="Imagem do treino"><div class="askBox shotBox"><img id="shotI" alt="Resumo do treino em imagem"><p class="note" id="shotN">Toque e segure a imagem para salvar nas Fotos ou compartilhar.</p><div class="askBtns" id="shotB"><button id="shotSh" type="button">Compartilhar</button><button id="shotX" type="button" class="primary">Fechar</button></div></div></div>
 <div id="gl" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="glT"><div class="askBox"><h3 id="glT">Meta</h3><p id="glP"></p><label class="field"><span>Meta de carga (kg)</span><input id="glKg" type="text" inputmode="decimal" autocomplete="off"></label><div class="askBtns"><button id="glNo" type="button">Cancelar</button><button id="glOk" type="button">Salvar</button></div><button id="glDel" type="button" class="link gldel" hidden>Remover meta</button></div></div>
 <div id="pl" class="ask" hidden role="dialog" aria-modal="true" aria-labelledby="plT"><div class="askBox"><h3 id="plT">Anilhas</h3><label class="field"><span>Carga em anilhas (kg)</span><input id="plKg" type="text" inputmode="decimal" autocomplete="off"></label><div id="plOut" aria-live="polite"></div><div class="askBtns one"><button id="plNo" type="button">Fechar</button></div></div></div>
@@ -710,12 +710,13 @@ function xCheck(c){if(!c.start)return;const L=T[c.w].s.length,m=(Date.now()-c.st
  if(!c.x1){let left=0;for(let i=0;i<L;i++)left+=Math.max(0,sw(c,i)-dn(c,i));if(left<=1&&m<35){c.x1=1;const p=xAdd(c,1);if(p)xMsg='Menos de 35 min: entrou 1 exercício extra no fim, '+p.o[0]+'.'}return}
  if(c.x2)return;const k=(c.ext||[]).findIndex(e=>e.k===1);if(k<0)return;const i=L+k;if(dn(c,i)<sw(c,i)||m>=60)return;c.x2=1;
  if(LOW(c.w)){const p=xAdd(c,2);if(p)xMsg='Ainda antes de 60 min: entrou mais 1 extra, '+p.o[0]+'.'}else if(T[c.w].c){c.xc=1;xMsg='Ainda antes de 60 min: agora é a hora do cardio.'}}
-function xBan(c){if(!c.xc||c.cDone||c.cStart||!T[c.w].c)return'';return'<div class="banner xban"><p><b>Hora do cardio.</b> Você terminou o extra antes de 60 min, então feche com o cardio.</p><button class="primary sm" type="button" data-act="xgo">Ir para o cardio</button></div>'}
+function goCardio(){const cb=$('cardio');if(cb&&cb.scrollIntoView)cb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}
+function xBan(c){if(!c.xc||c.cDone||c.cSkip||c.cStart||!T[c.w].c)return'';return'<div class="banner xban"><p><b>Hora do cardio.</b> Você terminou o extra antes de 60 min, então feche com o cardio.</p><button class="primary sm" type="button" data-act="xgo">Ir para o cardio</button></div>'}
 function xSkip(i){const c=cur(),L=T[c.w].s.length,k=i-L;if(k<0||!c.ext||!c.ext[k])return;const snap=clone({ext:c.ext,sets:c.sets,log:c.log||{},alt:c.alt,ord:c.ord||null,xu:c.xu||[]}),n0=XS(c).length,nm=name(i);
  (c.xu||(c.xu=[])).push(...c.ext[k].o);c.ext.splice(k,1);
  for(const o of [c.sets,c.log,c.alt]){if(!o)continue;delete o[i];for(let j=i+1;j<n0;j++)if(j in o){o[j-1]=o[j];delete o[j]}}
  if(c.ord)c.ord=c.ord.filter(j=>j!==i).map(j=>j>i?j-1:j);if(wt&&wt.i>=L)wt=null;
- touch();renderAll();toast(nm+' pulado. Não conta como série faltando.',()=>{Object.assign(c,snap);if(!c.ord)delete c.ord;touch();renderAll()})}
+ if(autoEnd())return;touch();renderAll();toast(nm+' pulado. Não conta como série faltando.',()=>{Object.assign(c,snap);if(!c.ord)delete c.ord;touch();renderAll()})}
 function name(i){const c=cur();return opts(c.w,i)[c.alt[i]||0]}
 
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
@@ -807,10 +808,10 @@ function cxSet(o,k,s){const v=cxVal(k,s);if(v==null)delete o[k];else o[k]=v}
 function cxTxt(h){const p=[];if(h.km)p.push(kmT(h.km)+' km');if(h.kcal)p.push(h.kcal+' kcal');return p.join(' · ')}
 function cOk(h){return !!(h&&h.cardio&&(h.cmin>0||h.cDone))}
 function renderCardio(){const c=cur(),x=T[c.w],on=!!c.cStart,box=$('cardio');box.hidden=!x.c;if(!x.c){box.innerHTML='';return}
- box.innerHTML=`<h3>${c.cardio==='escada'?'Escada':'Esteira'} · ${c.short?x.c[0]+' min no treino de 3 séries':x.c[0]+'–'+x.c[1]+' min'}</h3>
+ box.innerHTML=`<h3>${c.cardio==='escada'?'Escada':'Esteira'} · ${c.short?x.c[0]+' min no treino de 3 séries':x.c[0]+'–'+x.c[1]+' min'} · opcional</h3>
  <div class="seg" role="group" aria-label="Aparelho de cardio"><button data-act="cm" data-v="escada" aria-pressed="${c.cardio==='escada'}">Escada</button><button data-act="cm" data-v="esteira" aria-pressed="${c.cardio==='esteira'}">Esteira</button></div>
  <div class="clock"><div class="big" id="cClock">00:00</div><div><div class="bar" id="cBar"><i></i></div><div class="meta" id="cMeta"></div></div></div>
- <div class="btns cbt"><button class="primary" data-act="cgo">${on?'Pausar':(c.cAcc?'Continuar':'Começar cardio')}</button><button class="ghost" data-act="cdone">${c.cDone?'Cardio feito ✓':'Marcar como feito'}</button></div><div class="cx"><label><span>Distância (km)</span><input type="text" inputmode="decimal" data-cx="km" placeholder="opcional" value="${c.km!=null?esc(kmT(c.km)):''}"></label><label><span>Calorias (kcal)</span><input type="text" inputmode="numeric" data-cx="kcal" placeholder="opcional" value="${c.kcal!=null?esc(String(c.kcal)):''}"></label></div><p class="meta"><a class="vid" href="${esc(yt(c.cardio==='escada'?'escada ergométrica simulador de escada':'esteira caminhada inclinada'))}" target="_blank" rel="noopener">▶ Vídeo de como fazer na ${c.cardio}</a></p>`;tick()}
+ <div class="btns cbt"><button class="primary" data-act="cgo">${on?'Pausar':(c.cAcc?'Continuar':'Começar cardio')}</button><button class="ghost" data-act="cdone">${c.cDone?'Cardio feito ✓':'Marcar como feito'}</button></div>${c.cDone||on||c.cAcc>=60?'':`<button class="ghost cskip" data-act="cskip" aria-pressed="${!!c.cSkip}">${c.cSkip?(c.cardio==='escada'?'Escada':'Esteira')+' pulada ✓':'Pular '+c.cardio+(c.start&&setsOk(c)?' e finalizar':'')}</button>`}<div class="cx"><label><span>Distância (km)</span><input type="text" inputmode="decimal" data-cx="km" placeholder="opcional" value="${c.km!=null?esc(kmT(c.km)):''}"></label><label><span>Calorias (kcal)</span><input type="text" inputmode="numeric" data-cx="kcal" placeholder="opcional" value="${c.kcal!=null?esc(String(c.kcal)):''}"></label></div><p class="meta"><a class="vid" href="${esc(yt(c.cardio==='escada'?'escada ergométrica simulador de escada':'esteira caminhada inclinada'))}" target="_blank" rel="noopener">▶ Vídeo de como fazer na ${c.cardio}</a></p>`;tick()}
 function renderBadge(){const c=cycle();$('blockBadge').textContent='Bloco '+c.n+' · semana '+c.week+' de 8'}
 function renderNewBlock(){const c=cycle(),el=$('newBlock');
  if(S.seen<S.blocks.length&&!cur().start)el.innerHTML=`<div class="banner"><b>Treino novo:</b> o bloco ${c.n} começou em ${br(blk().start)}. Os exercícios mudaram; descanso, séries e cardio continuam iguais.${blk().kg0&&Object.keys(blk().kg0).length?' Já deixei a carga de partida nos exercícios que você fez em blocos anteriores.':''}<button class="ghost" data-act="seen">Entendi</button></div>`;
@@ -933,8 +934,8 @@ function openShot(){if(!sumData)return;const cv=drawSum(sumData);if(!cv){toast('
  const can=!!(navigator.share&&navigator.canShare);$('shotSh').hidden=!can;$('shotB').classList.toggle('one',!can);$('shot').hidden=false;$('shotX').focus()}
 $('sumImg').onclick=openShot;$('shotX').onclick=()=>{$('shot').hidden=true;$('sumImg').focus()};$('shot').onclick=e=>{if(e.target===$('shot')){$('shot').hidden=true}};
 $('shotSh').onclick=async()=>{try{if(!shotBlob)return;const f=new File([shotBlob],'treino-'+(sumData?sumData.h.w+'-'+sumData.h.date:'')+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else $('shotN').textContent='Não deu para abrir o compartilhar aqui. Toque e segure a imagem para salvar.'}catch(e){if(e&&e.name!=='AbortError')$('shotN').textContent='Não deu para abrir o compartilhar aqui. Toque e segure a imagem para salvar.'}};
-let sumBack=null;function sumClose(){$('sum').hidden=true;if(sumBack&&sumBack.isConnected&&sumBack.focus)sumBack.focus();sumBack=null}
-$('sumOk').onclick=sumClose;$('sum').onclick=e=>{if(e.target===$('sum'))sumClose()};addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('shot').hidden){$('shot').hidden=true;$('sumImg').focus();return}if(!$('sum').hidden)sumClose()});
+let sumBack=null;function sumClose(){$('sum').hidden=true;$('sumUndo').hidden=true;undoFin=null;if(sumBack&&sumBack.isConnected&&sumBack.focus)sumBack.focus();sumBack=null}
+$('sumOk').onclick=sumClose;$('sumUndo').onclick=()=>{const u=undoFin;sumClose();if(!u)return;S.hist=u.h;S.cur=u.c;keepAwake(true);touch();renderAll()};$('sum').onclick=e=>{if(e.target===$('sum'))sumClose()};addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('shot').hidden){$('shot').hidden=true;$('sumImg').focus();return}if(!$('sum').hidden)sumClose()});
 let askFn=null,askBack=null;
 function ask(t,p,fn,from,yes,calm){$('askYes').textContent=yes||'Apagar';$('askYes').classList.toggle('calm',!!calm);$('askT').textContent=t;$('askP').textContent=p;askFn=fn;askBack=from||null;$('ask').hidden=false;$('askNo').focus()}
 function askClose(){$('ask').hidden=true;askFn=null;if(askBack&&askBack.isConnected)askBack.focus();askBack=null}
@@ -1179,12 +1180,17 @@ $('exList').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;
   if(wt&&wt.i===i&&wt.s===s){const d=Math.round((Date.now()-wt.st)/1000);wt=null;doSet(i,s,Math.max(1,d));return}
   if(!st[s]&&sec){startWork(i,s,sec);return}
   doSet(i,s)}};
+// Fim automático: todas as séries feitas (com os extras) e o cardio feito, pulado ou inexistente. "Voltar ao treino" no resumo reabre como estava.
+function setsOk(c){return XS(c).every((x,k)=>dn(c,k)>=sw(c,k))}
+function cEnd(c){const xc=T[c.w].c;return !xc||!!c.cDone||!!c.cSkip||(!c.cStart&&c.cAcc>=xc[0]*60)}
+let undoFin=null;
+function autoEnd(){const c=cur();if(!c.start||!setsOk(c)||!cEnd(c))return false;const u={c:clone(c),h:S.hist.slice()};xMsg='';$('finishBtn').onclick();if(tab!=='treino')setTab('treino');undoFin=u;$('sumUndo').hidden=false;return true}
 function doSet(i,s,rv){const c=cur(),ex=XS(c)[i],st=c.sets[i]||(c.sets[i]=[]);st[s]=!st[s];const lg=(c.log||(c.log={}))[i]||(c.log[i]={});const rr=c.rep&&c.rep[i]&&c.rep[i][s];if(st[s])lg[s]=[S.kg[name(i)]??null,rv!=null?rv:rr!=null?rr:defR(ex[1])];else delete lg[s];const was0=!c.start;
-  let jump=null,goP=null;if(st[s]){if(!c.start){c.start=Date.now();keepAwake(true)}xCheck(c);const all=XS(c).every((x,k)=>dn(c,k)>=sw(c,k));if(all)stopRest();else{const p=partner(c,i);
+  let jump=null,goP=null,toC=false;if(st[s]){if(!c.start){c.start=Date.now();keepAwake(true)}xCheck(c);const all=setsOk(c);if(all&&autoEnd())return;if(all){stopRest();toC=!c.cStart}else{const p=partner(c,i);
    if(p!=null&&pend(c,p)&&dn(c,p)<dn(c,i)){stopRest();goP=p}else{const pr=p!=null?Math.max(ex[2],T[c.w].s[p][2]):ex[2];startRest(pr,name(i),i,s)}
    const nx=nextUp();if(nx&&nx.i!==i)jump=nx.i}}
-  if(st[s]){const nm=name(i);toast(goP!=null?'Série '+(s+1)+' marcada. Sem descanso: vá para '+name(goP)+'.':'Série '+(s+1)+' de '+nm+' marcada.',()=>{const st2=c.sets[i]||[];st2[s]=false;if(c.log&&c.log[i])delete c.log[i][s];if(was0){c.start=0;keepAwake(false)}stopRest();touch();renderAll()})}else hideToast();
-  touch();renderHero();renderEx();tick();if(xMsg){toast(xMsg);xMsg=''}if(jump!=null){const el=$('ex'+jump);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}}
+  if(st[s]){const nm=name(i);toast(goP!=null?'Série '+(s+1)+' marcada. Sem descanso: vá para '+name(goP)+'.':toC?'Última série feita. Faça a '+c.cardio+' ou pule para finalizar.':'Série '+(s+1)+' de '+nm+' marcada.',()=>{const st2=c.sets[i]||[];st2[s]=false;if(c.log&&c.log[i])delete c.log[i][s];if(was0){c.start=0;keepAwake(false)}stopRest();touch();renderAll()})}else hideToast();
+  touch();renderHero();renderEx();tick();if(xMsg){if(!toC)toast(xMsg);xMsg=''}if(toC){renderCardio();goCardio()}if(jump!=null){const el=$('ex'+jump);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}}
 let wt=null,cdW=0;
 function startWork(i,s,sec){unlock();stopRest();hideToast();const c=cur();if(!c.start){c.start=Date.now();keepAwake(true);touch()}wt={i,s,st:Date.now(),end:Date.now()+sec*1000,tot:sec};cdW=0;tone(880,.1,.3);renderHero();renderEx();tick()}
 $('exList').addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='notetx'){const v=t.value.trim();S.notes=S.notes||{};if(v)S.notes[t.dataset.n]=v;else delete S.notes[t.dataset.n];touch();renderEx();return}
@@ -1193,8 +1199,9 @@ $('exList').addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='n
 $('cardio').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.cx;if(!k)return;cxSet(cur(),k,e.target.value);touch()});
 $('cardio').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const c=cur();unlock();
  if(b.dataset.act==='cm'){c.cardio=b.dataset.v;touch();renderCardio()}
- if(b.dataset.act==='cgo'){if(c.cStart){c.cAcc+=(Date.now()-c.cStart)/1000;c.cStart=0}else{c.cStart=Date.now();if(!c.start){c.start=Date.now();keepAwake(true)}if(!c.cAt)c.cAt=c.cStart-c.cAcc*1000;stopRest()}touch();renderHero();renderCardio()}
- if(b.dataset.act==='cdone'){c.cDone=!c.cDone;if(c.cStart){c.cAcc+=(Date.now()-c.cStart)/1000;c.cStart=0}touch();renderCardio()}};
+ if(b.dataset.act==='cskip'){c.cSkip=c.cSkip?0:1;if(c.cSkip){c.cAcc=0;c.cAt=0;if(autoEnd())return;toast(setsOk(c)?'Cardio pulado.':'Cardio pulado. O treino finaliza na última série.')}touch();renderHero();renderEx();renderCardio();return}
+ if(b.dataset.act==='cgo'){c.cSkip=0;if(c.cStart){c.cAcc+=(Date.now()-c.cStart)/1000;c.cStart=0}else{c.cStart=Date.now();if(!c.start){c.start=Date.now();keepAwake(true)}if(!c.cAt)c.cAt=c.cStart-c.cAcc*1000;stopRest()}touch();renderHero();renderCardio()}
+ if(b.dataset.act==='cdone'){c.cDone=!c.cDone;c.cSkip=0;if(c.cStart){c.cAcc+=(Date.now()-c.cStart)/1000;c.cStart=0}if(c.cDone&&autoEnd())return;touch();renderCardio()}};
 $('newBlock').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='seen'){S.seen=S.blocks.length;touch();renderNewBlock()}if(b.dataset.act==='goupd')setTab('ciclo');if(b.dataset.act==='tiphold'){S.tipHold=1;touch();renderNewBlock()}if(b.dataset.act==='nodel'){(S.noDel||(S.noDel={}))[blk().start]=1;touch();renderAll()}};
 $('rMinus').onclick=()=>{restEnd-=15000;restTot=Math.max(15,restTot-15);tick()};
 $('rPlus').onclick=()=>{restEnd=Math.max(Date.now(),restEnd)+15000;restTot+=15;$('rest').classList.remove('end');tick()};
